@@ -25,3 +25,13 @@ the same way on the Ally (same save, same walk, 1080p, eden's 60 fps unlock), an
   the spread.
 
 ## Progress
+The user (2026-12-08, Fedora, relayed): "especially like if you load my latest save and like try to do something like
+walking or playing the game normally, if you stand still usually nothing happens". So: the newest save of the
+player's (eden's save folders checked for anything newer than the imported one), measured while playing (walking,
+turning the camera, the vacuum and the flash, going through doors), never standing still or on a menu, and the same
+input route for Hotel-Luigi and eden (the uinput script pad for both).
+
+- 2026-12-08: MangoHud present logging added to `perf --scenario save`; `eden-prepare` / `eden-perf` (eden's own
+  copy of config and data, docked 1x, 60 FPS patch, headless gamescope at 60 Hz, screenshots every 10 s). First eden
+  trial booted to the title with the update and patch query, but the script pad's presses did not arrive (the pad's
+  own event node shows no events): being fixed.
