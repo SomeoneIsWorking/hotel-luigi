@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 
-from . import build, install, perf
+from . import build, install, perf, saves
 from .hosts import HOSTS
 
 
@@ -17,8 +17,12 @@ def main(argv: list[str] | None = None) -> int:
     i = sub.add_parser("install", help="install a build into Games/hotel-luigi in the home folder with menu, Desktop and Steam shortcuts")
     i.add_argument("--host", choices=HOSTS, default="ally", help="where to install")
     i.add_argument("--from", dest="source", choices=HOSTS, default="ally", help="whose build tree to install")
-    m = sub.add_parser("perf", help="one scripted, measured run (title to lobby, hidden window); results in scratch/perf/")
+    s = sub.add_parser("import-save", help="copy this machine's eden save of the game into the host's install")
+    s.add_argument("--host", choices=HOSTS, default="ally")
+    m = sub.add_parser("perf", help="one scripted, measured run (hidden window); results in scratch/perf/")
     m.add_argument("--host", choices=HOSTS, default="ally")
+    m.add_argument("--scenario", choices=perf.SCENARIOS, default="new-game",
+                   help="new-game: title to the lobby; save: the imported save, walking")
     m.add_argument("--name", required=True, help="run name (a folder under build/playtest/ on the host)")
     m.add_argument("--seconds", type=int, default=300)
     m.add_argument("settings", nargs="*", help="graphics.ini key=value pairs or VAR=value, as upstream playtest.sh")
@@ -27,6 +31,8 @@ def main(argv: list[str] | None = None) -> int:
         build.build(HOSTS[a.host], a.from_step)
     elif a.cmd == "install":
         install.install(HOSTS[a.host], HOSTS[a.source])
+    elif a.cmd == "import-save":
+        saves.import_save(HOSTS[a.host])
     else:
-        perf.run(HOSTS[a.host], a.name, a.seconds, a.settings)
+        perf.run(HOSTS[a.host], a.name, a.seconds, a.settings, a.scenario)
     return 0

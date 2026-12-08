@@ -16,3 +16,12 @@ Elements:
 The user (2026-12-08, Fedora), same session: "Also test visuals on Fedora".
 
 4. Check the picture on Fedora against what the game should show (rendering defects), from the imported save.
+
+Progress (2026-12-08):
+
+- 1 done: `tools.hotel import-save --host local|ally` copies the newest eden save (GAME 1, 10 h 59 min, 2026-08-16)
+  into each install's `build/userdata/save`; the game loads it.
+- 4 done on Fedora: `perf --host local --scenario save frame_rate=60` screenshots in the basement sewer show correct
+  lighting, water reflections, steam and HUD at full size; no missing or corrupt surfaces seen.
+- 2/3 on the Ally: the first attempt was void. Stopped (SIGSTOP) z3d runs of another project held ~8 GB of GPU
+  memory, the game thrashed and the kernel OOM-killed plasmashell and another app. To rerun with no other GPU app alive.

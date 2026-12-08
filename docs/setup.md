@@ -33,7 +33,8 @@ existing install are never overwritten.
 uv run --frozen python -m tools.hotel build                        # build on the Ally
 uv run --frozen python -m tools.hotel install                      # Ally install + menu, Desktop, Steam shortcuts
 uv run --frozen python -m tools.hotel install --host local         # Fedora install from the Ally's build + shortcuts
-uv run --frozen python -m tools.hotel perf --name <run> [frame_rate=60 ...]
+uv run --frozen python -m tools.hotel import-save [--host local]   # this machine's eden save into the install
+uv run --frozen python -m tools.hotel perf --name <run> [--scenario save] [frame_rate=60 ...]
 ```
 
 The build passes `CPATH=/usr/include/ffmpeg`: Fedora keeps the FFmpeg headers there and hlbuild looks for
@@ -43,7 +44,11 @@ Shortcuts start `build/hotel-luigi-game --play` (the launcher skipping its scree
 
 ## Measurement
 
-`perf` runs upstream's `scripts/playtest.sh` in the install: a hidden-window scripted run from the title screen
+`perf --scenario save` loads the imported save on a copy (title, Story, the file, Load), then walks Luigi a square on
+the left stick from second 90; every frame over 1.5x the target frame time is logged with its cause (`HL_HITCH`),
+a full-size screenshot is taken every 10 s, and the game's RSS and GPU memory (DRM fdinfo) are sampled.
+
+`perf` (scenario `new-game`) runs upstream's `scripts/playtest.sh` in the install: a hidden-window scripted run from the title screen
 through the file select and opening cutscene into the hotel lobby (reached at about 210 s at any frame rate). It adds:
 
 - `frame-time:` lines (the game's own, one per second: mean frame time and frames presented that second);
