@@ -21,7 +21,7 @@ def main(argv: list[str] | None = None) -> int:
     b = sub.add_parser("build", help="sync upstream to the host's build tree and build the game from the user's dump")
     b.add_argument("--host", choices=HOSTS, default="ally")
     b.add_argument("--from", dest="from_step", help="rerun hlbuild setup from this step (e.g. link after a build setting changed)")
-    i = sub.add_parser("install", help="install a build into Games/hotel-luigi in the home folder with menu, Desktop and Steam shortcuts")
+    i = sub.add_parser("install", help="install a build into Games/hotel-luigi in the home folder with menu and Desktop shortcuts")
     i.add_argument("--host", choices=HOSTS, default="ally", help="where to install")
     i.add_argument("--from", dest="source", choices=HOSTS, default="ally", help="whose build tree to install")
     s = sub.add_parser("import-save", help="copy this machine's eden save of the game into the host's install")

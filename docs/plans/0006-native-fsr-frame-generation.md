@@ -55,3 +55,15 @@ left. The written generator (built and linked, never run in the game) is kept un
 The user (2026-12-08, Fedora), with the upscaler-list report: "also add framegen support please". The plan is back
 in progress from the parked generator on the fork's `fsr-framegen` branch (`4ccbcb0`): rebase it on the pinned
 `ally-perf`, then prove it in the game on this PC.
+
+## Progress
+
+- Phases 1 and 2: on the pinned `ally-perf` (`4fd539c`, `9130d28`, `8a4c511`, rebased from `fsr-framegen`).
+- Phase 3 on this PC (2026-12-08, `perf --scenario save --name pc-fg60 frame_rate=60 upscaler=fsr3
+  frame_generation=on vsync=off HL_FG_SHOT=6500`): AMD's passes build (17 compute pipelines, 1.1 s), 3600 generated
+  pictures, 3599 shown ahead of their frame; `fg_gen_6501` lies between `fg_real_6500` and `fg_real_6501` (Luigi, the
+  duck and the paper boat each part way; RMSE to the two real frames 0.0083 and 0.0068 against 0.0142 between them).
+  Host load1 11.8 from other agents' builds, so that run's pacing is not a measurement.
+- This PC's display is 60 Hz: with vsync on, frame generation at `frame_rate = 60` is refused (it needs twice the
+  rate); `frame_rate = 30` with frame generation gives 60 on screen.
+- Left: the Ally (phase 3's second machine, phase 4); a run there was stopped by the user on 2026-12-08.

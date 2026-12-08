@@ -31,7 +31,7 @@ existing install are never overwritten.
 
 ```sh
 uv run --frozen python -m tools.hotel build                        # build on the Ally
-uv run --frozen python -m tools.hotel install                      # Ally install + menu, Desktop, Steam shortcuts
+uv run --frozen python -m tools.hotel install                      # Ally install + menu and Desktop shortcuts
 uv run --frozen python -m tools.hotel install --host local         # Fedora install from the Ally's build + shortcuts
 uv run --frozen python -m tools.hotel import-save [--host local]   # this machine's eden save into the install
 uv run --frozen python -m tools.hotel perf --name <run> [--scenario save] [frame_rate=60 ...]
@@ -41,8 +41,8 @@ The build passes `CPATH=/usr/include/ffmpeg`: Fedora keeps the FFmpeg headers th
 `<libavformat/avformat.h>`.
 
 Shortcuts start `build/hotel-luigi-game --play` (the launcher skipping its screens); `F1` in game opens the settings.
-On a machine with Painted Wall, `install` also adds the menu entry to its library (`paintedwall games add`, kept on
-re-runs): Painted Wall lists only games added to it and never imports Steam shortcuts by itself.
+On a machine with Painted Wall, `install` also adds the menu entry to its library (`paintedwall games add`, once: a
+re-run finds it listed, as Painted Wall would add the same file twice): Painted Wall lists only games added to it.
 
 ## Measurement
 

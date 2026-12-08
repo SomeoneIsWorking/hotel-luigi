@@ -1,4 +1,4 @@
-"""Installs the built game into Games/hotel-luigi in a host's home folder and gives it menu, Desktop and (on the Ally) Steam
+"""Installs the built game into Games/hotel-luigi in a host's home folder and gives it menu and Desktop
 shortcuts. The player's settings (config/) and saves (build/userdata) in an existing install are kept."""
 
 from __future__ import annotations
@@ -6,7 +6,7 @@ from __future__ import annotations
 import shlex
 import subprocess
 
-from .hosts import DISPLAY_NAME, PRODUCT, REPO, Host
+from .hosts import DISPLAY_NAME, PRODUCT, Host
 
 # Build intermediates the game does not read at run time (the launcher finds hlbuild as build/hlbuild, as in a release).
 INTERMEDIATES = ["/build/gen_eh", "/build/obj", "/build/obj_host", "/build/obj_tables", "/build/probe",
@@ -15,7 +15,6 @@ INTERMEDIATES = ["/build/gen_eh", "/build/obj", "/build/obj_host", "/build/obj_t
 PLAYER_STATE = ["/config", "/mods", "/build/userdata", "/build/run"]
 LAUNCHER = "build/hotel-luigi-game"
 ICON = "launcher/ui/img/icon.png"
-STEAM_SHORTCUT = REPO.parent / "shared" / "re-harness" / "tools" / "steam_shortcut.py"
 
 
 HLBUILD = "tools/hlbuild/target/release/hlbuild"
@@ -56,17 +55,8 @@ def shortcuts(host: Host) -> None:
         f"cat > \"$HOME/.local/share/applications/{PRODUCT}.desktop\" <<EOF\n{entry}EOF\n"
         f"D=$(xdg-user-dir DESKTOP 2>/dev/null || echo \"$HOME/Desktop\"); mkdir -p \"$D\"\n"
         f"cp \"$HOME/.local/share/applications/{PRODUCT}.desktop\" \"$D/\"; chmod +x \"$D/{PRODUCT}.desktop\"\n"
-        # Painted Wall lists only games added to it; adding the same entry again keeps it.
-        "if command -v paintedwall > /dev/null; then\n"
+        # Painted Wall lists only games added to it, and adds the same file again as a second entry.
+        f"if command -v paintedwall > /dev/null && ! paintedwall games list | grep -qF \"$I/{LAUNCHER}\"; then\n"
         f"    paintedwall games add \"$HOME/.local/share/applications/{PRODUCT}.desktop\" --title \"{DISPLAY_NAME}\"\n"
         "fi\n"
     )
-    if host.ssh == "ally":
-        home = host.run('printf %s "$HOME"', capture=True)
-        exe = f"{home}/{host.install}/{LAUNCHER}"
-        listing = subprocess.run(["uv", "run", "--no-project", "python", str(STEAM_SHORTCUT), "--host", host.ssh, "list"],
-                                 check=True, text=True, capture_output=True).stdout
-        if DISPLAY_NAME not in listing:
-            subprocess.run(["uv", "run", "--no-project", "python", str(STEAM_SHORTCUT), "--host", host.ssh, "add",
-                            "--name", DISPLAY_NAME, "--exe", exe, "--start-dir", f"{home}/{host.install}",
-                            "--options=--play", "--icon", f"{home}/{host.install}/{ICON}"], check=True)

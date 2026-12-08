@@ -11,7 +11,7 @@ Success conditions:
 - hotel-luigi is pinned here by revision (submodule, or our fork if we need changes), checked for
   malware before it is built or run.
 - It runs from the user's own dump (base 1.0.0 + update 1.4.0) on this machine and on the Ally.
-- Desktop and menu shortcuts on both machines, and a Steam shortcut on the Ally.
+- Desktop and menu shortcuts on both machines (no Steam shortcut: the user, 2026-12-08, "Forget about Steam").
 
 Non-goals: changing the recompilation itself unless it needs a change to run.
 
