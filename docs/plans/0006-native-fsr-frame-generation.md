@@ -1,7 +1,7 @@
 ---
 id: 0006
 title: AMD FSR 3.1 frame generation on Linux, natively from AMD's MIT GLSL
-status: in-progress
+status: dropped
 created: 2026-12-08
 ---
 
@@ -42,3 +42,10 @@ panel.
 2. The generator module; `fga_prepare` / `fga_run` reach it off Windows.
 3. Proof: `HL_FG_SHOT` pictures lie between their two real frames (Fedora, then the Ally); the on-screen rate doubles.
 4. Ally measurement from the player's save: the generator's GPU time per picture and the pacing.
+
+## Dropped (2026-12-08)
+
+The user (2026-12-08, Fedora): "Frame generation is also take it or leave it if it runs 60 fine here", after naming
+this PC the primary target. It does run 60 here (`docs/performance.md`, Playing from the save on this PC), so it is
+left. The written generator (built and linked, never run in the game) is kept unpinned on the fork's branch
+`fsr-framegen` (`4ccbcb0`, AMD's GLSL vendored in `8006ea4`); the pinned branch `ally-perf` no longer carries it.
