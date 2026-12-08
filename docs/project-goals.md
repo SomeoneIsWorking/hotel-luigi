@@ -21,3 +21,16 @@ Success conditions:
 
 - Frame rate and frame pacing over a fixed stretch of gameplay on the Ally, plus CPU and GPU load,
   reported with how they were taken.
+
+## G003 — Plays smoothly on this PC
+
+The user (2026-12-08, Fedora): "Primary target is this PC btw", after "If it runs fine, no stutters and such then you
+can leave it" about the docked 60 fps work.
+
+Success conditions:
+
+- On this PC (Fedora, RX 6700 XT), docked 1920x1080 at 60 fps from the player's save while playing: no stutters in
+  the per-present measurement (presents over 2x the target, and over 50 ms, outside loading screens), repeated runs.
+- Performance work is judged here first; the Ally is a second target.
+
+Non-goals: optimization beyond that once play is smooth here.
