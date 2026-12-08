@@ -1,0 +1,55 @@
+# Setup: build, install, shortcuts, measurement
+
+`tools/hotel` owns how the pinned upstream becomes a playable install on each machine.
+
+## Upstream
+
+`upstream/` is [Zexyen/Hotel-Luigi](https://github.com/Zexyen/Hotel-Luigi) (GPL-3.0), a static recompilation of
+Luigi's Mansion 3 1.4.0: `hlbuild` lifts the user's ARM64 `main` to C, compiles it and links it against a native
+runtime (Vulkan 1.3, SDL3, FFmpeg). It is pinned by revision and built unchanged; we copy none of its code.
+
+Vetting before the first build (v0.2.27, `707f9dd`): all network use is the launcher's self-update (GitHub releases of
+Zexyen/Hotel-Luigi, SHA-256 checked, off in a source build since it has no release version), `hlbuild runtimes`
+(opt-in vendor upscaler downloads at pinned commits) and Discord presence (local socket). Keys are read in place and
+never sent anywhere. Rust dependencies are 40 well-known crates locked by checksum; RmlUi is fetched at a pinned tag.
+The only binaries are fonts, icons and two small test NSOs. Its `.claude/` and `.mcp.json` would enable a third-party
+plugin and MCP server for an agent session opened inside `upstream/`; never start one there.
+
+## Machines and paths
+
+| | Build tree | Install | Dump | Keys |
+|---|---|---|---|---|
+| Ally (`ssh ally`) | `~/agents/hotel-luigi/upstream` (built in `my-distrobox`) | `~/Games/hotel-luigi` | `~/ROM/Switch/Luigi’s Mansion 3 [...]/` | `~/.local/share/eden/keys/prod.keys` |
+| Fedora | `build/upstream` (only on a fresh-clone `./run.sh` without an install) | `~/Games/hotel-luigi` | `<drive>/ROM/Switch/Luigi’s Mansion 3 [...]/` | same |
+
+Builds run on the Ally; Fedora's install is copied from the Ally's build tree (same Fedora release and libraries), so
+this machine never compiles the game. The install holds the runtime, launcher, `targets/` and `scripts/`, not build
+intermediates; on the Ally it is hard-linked to the build tree. `config/`, `mods/` and saves (`build/userdata`) in an
+existing install are never overwritten.
+
+## Commands
+
+```sh
+uv run --frozen python -m tools.hotel build                        # build on the Ally
+uv run --frozen python -m tools.hotel install                      # Ally install + menu, Desktop, Steam shortcuts
+uv run --frozen python -m tools.hotel install --host local         # Fedora install from the Ally's build + shortcuts
+uv run --frozen python -m tools.hotel perf --name <run> [frame_rate=60 ...]
+```
+
+The build passes `CPATH=/usr/include/ffmpeg`: Fedora keeps the FFmpeg headers there and hlbuild looks for
+`<libavformat/avformat.h>`.
+
+Shortcuts start `build/hotel-luigi-game --play` (the launcher skipping its screens); `F1` in game opens the settings.
+
+## Measurement
+
+`perf` runs upstream's `scripts/playtest.sh` in the install: a hidden-window scripted run from the title screen
+through the file select and opening cutscene into the hotel lobby (reached at about 210 s at any frame rate). It adds:
+
+- `frame-time:` lines (the game's own, one per second: mean frame time and frames presented that second);
+- `HL_PACESTAT=1`: the runtime's display-timing histogram (refreshes each frame stayed on screen, per 600 frames);
+- `perf stat -e instructions:u` over the whole run (user-space instructions retired, per presented frame);
+- a once-a-second sample of the game process's CPU time (% of one core), `gpu_busy_percent` and load1.
+
+The lobby stretch (seconds 215 to the end) is the fixed gameplay stretch the numbers are taken over. Results land in
+`scratch/perf/<run>/`.

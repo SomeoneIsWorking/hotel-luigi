@@ -9,3 +9,9 @@ The game files are the user's own dump and never enter this repository.
 Built with AI assistance (Claude and other LLMs).
 
 Licence: MIT (see `LICENSE`). The pinned upstream project keeps its own licence.
+
+## Use
+
+- `./run.sh` starts the game on this machine (building and installing it first if there is no install).
+- Maintainer commands (build on the Ally, install with shortcuts, measure): `docs/setup.md`.
+- Ally performance: `docs/performance.md`.

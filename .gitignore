@@ -3,3 +3,5 @@ scratch/
 env-assets/
 *.nsp
 *.xci
+.venv/
+__pycache__/

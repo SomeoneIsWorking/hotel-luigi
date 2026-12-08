@@ -1,7 +1,7 @@
 ---
 id: 0001
 title: Set up hotel-luigi here and on the Ally, measure Ally performance
-status: in-progress
+status: done
 created: 2026-12-08
 ---
 
@@ -18,3 +18,7 @@ Elements:
 2. Pin it by revision (fork if we need changes).
 3. Run it here and on the Ally; desktop and menu shortcuts on both, Steam shortcut on the Ally.
 4. Measure on the Ally: frame rate and pacing over a fixed gameplay stretch, CPU/GPU load.
+
+Progress (2026-12-08): all elements shown. Upstream Zexyen/Hotel-Luigi v0.2.27 vetted and pinned (`docs/setup.md`);
+built on the Ally, installed there and on Fedora with shortcuts (Steam on the Ally); Ally numbers in
+`docs/performance.md`.
