@@ -7,6 +7,12 @@ created: 2026-12-08
 
 The user (2026-12-08, Fedora): "Can we increase performance? Also does it have FSR3.1 framegen and super resolution?"
 
+The user (2026-12-08, Fedora), after the settings comparison was proposed: "No I mean, can you optimize the game? I'd
+rather use docked mode and I think you can add AMD framegen to it".
+
+So: keep `console_mode = docked`; make the game itself cheaper (code, not settings), and add AMD FSR 3.1 frame
+generation on Linux. The settings comparison below is dropped.
+
 ## What upstream has (v0.2.27, `config/graphics.ini`, `runtime/nvn_vk_fsr.c`, `runtime/nvn_vk_fg.c`)
 
 - FSR 3.1 super resolution: yes on Linux. `upscaler = fsr3` (anti-aliasing at native size) or `fsr3_quality |
