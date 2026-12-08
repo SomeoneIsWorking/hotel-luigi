@@ -1,6 +1,6 @@
 # Project state
 
-Current focus: none.
+Current focus: S010.
 
 | ID | Capability | State | Evidence / dependency | Goals |
 |----|------------|-------|-----------------------|-------|
@@ -13,6 +13,8 @@ Current focus: none.
 | S008 | Player's save imported (both machines) | verified | `tools.hotel import-save`; GAME 1 loads in Sewer C | G001 |
 | S009 | Visuals on Fedora | verified | `perf --host local --scenario save` screenshots: lighting, reflections, HUD correct | G001 |
 | S007 | 60 fps on the Ally | missing | 49 fps median in the lobby, cause not investigated ([0002](issues/0002-ally-60fps-gpu-bound.md)); 43 fps walking from the save | G002 |
+| S010 | FSR 3.1 frame generation on Linux | missing | [0006](plans/0006-native-fsr-frame-generation.md) | G002 |
+| S011 | Docked mode cheaper on the Ally | missing | [0007](plans/0007-optimize-docked-ally.md) | G002 |
 
 ## Comparison baseline
 

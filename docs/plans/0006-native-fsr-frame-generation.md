@@ -1,0 +1,44 @@
+---
+id: 0006
+title: AMD FSR 3.1 frame generation on Linux, natively from AMD's MIT GLSL
+status: in-progress
+created: 2026-12-08
+---
+
+The user (2026-12-08, Fedora): "I'd rather use docked mode and I think you can add AMD framegen to it".
+
+## Where it goes
+
+Fork `SomeoneIsWorking/hotel-luigi-recomp` (of Zexyen/Hotel-Luigi), pinned in `upstream/`. Upstream's
+`runtime/nvn_vk_fg.c` already owns frame generation for every platform: the HUD-less copy of each frame (`fg_draw`),
+the pacing (the generated picture goes to the window, the real frame half a game frame later), the display-rate check,
+and `HL_FG_SHOT` / `HL_FG_HUDSHOT` test pictures. Only the generator is platform-specific: on Windows `fga_prepare` /
+`fga_run` call AMD's prebuilt DLLs; elsewhere they are stubs ("AMD ships its frame generation DLLs for Windows only").
+
+## Design
+
+A native generator for `frame_generator = fsr` where AMD's DLLs are not available: AMD's FidelityFX SDK v1.1.4 (MIT)
+optical-flow and frame-interpolation passes, as Vulkan GLSL, compiled and dispatched the way upstream's
+`nvn_vk_fsr.c` already runs AMD's FSR 3.1 upscaler GLSL (third_party/fsr3, our glslang shim, its images and
+pipelines). The host side follows AMD's `ffx_opticalflow.cpp` and `ffx_frameinterpolation.cpp` for constants,
+resources and pass order:
+
+- optical flow on the HUD-less frame: prepare luma, luminance pyramid, scene-change histogram and divergence, then per
+  pyramid level compute / filter / scale (v5 advanced);
+- frame interpolation: setup, reconstruct and dilate (game depth and motion vectors from `fsr_run`), reconstruct the
+  previous depth, game and optical-flow vector fields, disocclusion mask, interpolation, inpainting pyramid and
+  inpainting; the real frame's HUD over the result.
+
+Inputs exist only when `fsr_run` runs, so it needs an upscaler mode: docked with `upscaler = fsr3` (FSR 3.1 as
+anti-aliasing at 1920x1080). Upstream's motion vectors are the camera's only (characters and effects moving on their
+own get the camera's motion): the optical flow is what covers those, and they are where artifacts are expected.
+
+Target on the Ally: docked, `frame_rate = 30` (held steadily today), generated to 60 pictures a second on its 120 Hz
+panel.
+
+## Phases
+
+1. Vendor AMD's GLSL and headers for the two effects into `runtime/third_party/` with AMD's licence.
+2. The generator module; `fga_prepare` / `fga_run` reach it off Windows.
+3. Proof: `HL_FG_SHOT` pictures lie between their two real frames (Fedora, then the Ally); the on-screen rate doubles.
+4. Ally measurement from the player's save: the generator's GPU time per picture and the pacing.

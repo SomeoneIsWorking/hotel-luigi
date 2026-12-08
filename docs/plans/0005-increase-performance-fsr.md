@@ -1,7 +1,7 @@
 ---
 id: 0005
 title: Increase performance; FSR 3.1 frame generation and super resolution
-status: in-progress
+status: dropped
 created: 2026-12-08
 ---
 
@@ -36,3 +36,6 @@ becomes the Ally install's `config/graphics.ini` default if the user wants it.
 Progress (2026-12-08): the first batch in the Ally slot failed on a run name with a space (the tool now refuses
 such names); the rerun was stopped by Claude Code when Fedora ran critically low on memory, before any warm-up
 finished. No measurements yet; rerun the three warm-ups and measured runs in a new Ally slot.
+
+Dropped 2026-12-08: the user wants the game made cheaper in docked mode and AMD frame generation added, not a
+settings comparison. That work is [0006](0006-native-fsr-frame-generation.md) and [0007](0007-optimize-docked-ally.md).

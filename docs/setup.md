@@ -4,9 +4,9 @@
 
 ## Upstream
 
-`upstream/` is [Zexyen/Hotel-Luigi](https://github.com/Zexyen/Hotel-Luigi) (GPL-3.0), a static recompilation of
+`upstream/` is our fork [SomeoneIsWorking/hotel-luigi-recomp](https://github.com/SomeoneIsWorking/hotel-luigi-recomp) of [Zexyen/Hotel-Luigi](https://github.com/Zexyen/Hotel-Luigi) (GPL-3.0; remote `zexyen` in the submodule), a static recompilation of
 Luigi's Mansion 3 1.4.0: `hlbuild` lifts the user's ARM64 `main` to C, compiles it and links it against a native
-runtime (Vulkan 1.3, SDL3, FFmpeg). It is pinned by revision and built unchanged; we copy none of its code.
+runtime (Vulkan 1.3, SDL3, FFmpeg). Our changes are commits on the fork, pinned by revision here; this repo copies none of its code.
 
 Vetting before the first build (v0.2.27, `707f9dd`): all network use is the launcher's self-update (GitHub releases of
 Zexyen/Hotel-Luigi, SHA-256 checked, off in a source build since it has no release version), `hlbuild runtimes`
