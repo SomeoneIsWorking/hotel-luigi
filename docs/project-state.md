@@ -13,10 +13,11 @@ Current focus: S012 — waiting on the user's own play test on this PC (the user
 | S008 | Player's save imported (both machines) | verified | `tools.hotel import-save`; GAME 1 loads in Sewer C | G001 |
 | S009 | Visuals on Fedora | verified | `perf --host local --scenario save` screenshots: lighting, reflections, HUD correct | G001 |
 | S007 | 60 fps on the Ally | partial | docked 60 held walking from the save on a quiet Ally (60 median, no frame over 50 ms; [0002](issues/0002-ally-60fps-gpu-bound.md)); one run, lobby not re-measured | G002 |
-| S010 | FSR 3.1 frame generation on Linux | missing | dropped by the user while 60 runs fine here ([0006](plans/0006-native-fsr-frame-generation.md)); code parked on fork branch `fsr-framegen` | G002 |
+| S010 | FSR 3.1 frame generation on Linux | missing | asked for again by the user; generator written on fork branch `fsr-framegen`, never run ([0006](plans/0006-native-fsr-frame-generation.md)) | G003 |
 | S011 | Docked mode cheaper on the Ally | missing | [0007](plans/0007-optimize-docked-ally.md) | G002 |
 | S012 | Smooth docked 60 while playing on this PC | partial | 60 held, p99.9 26 ms, 1-2 presents over 2x per minute at fixed play moments (`docs/performance.md`; [0010](issues/0010-main-thread-off-cpu-hitches.md)) | G003 |
 | S013 | Listed in Painted Wall on both machines | verified | `install` adds the menu entry (`paintedwall games add`): own:19 here, own:2 on the Ally, runs `hotel-luigi-game --play`; search "Luigi" lists it beside the eden ROM | G001 |
+| S014 | Upscaler list offers only what the device can run | missing | [0012](issues/0012-upscaler-options-not-filtered-by-device.md) | G003 |
 
 ## Comparison baseline
 

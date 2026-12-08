@@ -1,7 +1,7 @@
 ---
 id: 0006
 title: AMD FSR 3.1 frame generation on Linux, natively from AMD's MIT GLSL
-status: dropped
+status: in-progress
 created: 2026-12-08
 ---
 
@@ -49,3 +49,9 @@ The user (2026-12-08, Fedora): "Frame generation is also take it or leave it if 
 this PC the primary target. It does run 60 here (`docs/performance.md`, Playing from the save on this PC), so it is
 left. The written generator (built and linked, never run in the game) is kept unpinned on the fork's branch
 `fsr-framegen` (`4ccbcb0`, AMD's GLSL vendored in `8006ea4`); the pinned branch `ally-perf` no longer carries it.
+
+## Asked for again (2026-12-08)
+
+The user (2026-12-08, Fedora), with the upscaler-list report: "also add framegen support please". The plan is back
+in progress from the parked generator on the fork's `fsr-framegen` branch (`4ccbcb0`): rebase it on the pinned
+`ally-perf`, then prove it in the game on this PC.
