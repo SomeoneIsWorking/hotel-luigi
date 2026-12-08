@@ -1,6 +1,6 @@
 # Project state
 
-Current focus: S012.
+Current focus: S012 — waiting on the user's own play test on this PC (the user, 2026-12-08: "I will play test this later").
 
 | ID | Capability | State | Evidence / dependency | Goals |
 |----|------------|-------|-----------------------|-------|
