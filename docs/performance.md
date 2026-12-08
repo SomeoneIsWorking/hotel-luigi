@@ -31,6 +31,30 @@ hidden window is paced by the game's own 60 Hz clock, not a compositor vsync, so
 camera on the panel. The runtime's vblank-based display histogram (`HL_PACESTAT`) does not print without a vblank
 source, so there is no per-frame on-screen histogram.
 
+## From the player's save, walking (stutter test)
+
+The user's save (GAME 1, 10 h 59 min, Sewer C) imported with `import-save`, loaded on a copy, then Luigi walks a
+square on the left stick for 148 s (`perf --scenario save`); every frame over 1.5x the target frame time is logged
+with its cause (`HL_HITCH`). Measured 14:39-14:50 with no other GPU program alive (see the OOM note below); the walk
+stays mostly inside Sewer C (walls stop the square), so it is one room.
+
+| `frame_rate` | fps per second (median / min) | Frame time per second p50 / p99 / worst | Frames over 1.5x target | Frames over 50 ms (worst) | Game CPU % of one core (median) | Game memory: RSS / GPU (max) |
+|---|---|---|---|---|---|---|
+| 30 | 30 / 28 | 33.40 / 35.72 / 36.20 ms | 9 of 4478 (over 50 ms) | 9 (71.6 ms) | 220 | 3.4 GB / 1.8 GB |
+| 60 | 43 / 34 | 23.83 / 29.34 / 29.60 ms | 2520 of 7038 (over 25 ms) | 2 (82.8 ms) | 306 | 3.5 GB / 1.8 GB |
+
+- 30 fps is steady; its 9 hitches (one every ~16 s, 50-72 ms) are all the game's main thread inside its own
+  `nn::os::SleepThread` (guest call site 0x71007a4360), not the host (0 page faults, not preempted)
+  ([0004](issues/0004-ally-30fps-sleepthread-hitches.md)).
+- 60 fps does not hold 60 in this room: frames alternate between one and two refreshes (43 fps median), but there
+  are almost no real stutters (2 frames over 50 ms in 148 s). See [0002](issues/0002-ally-60fps-gpu-bound.md).
+- GPU busy % reads 89 at 30 fps and 68 at 60 fps here: the GPU clocks down when it has slack, so busy % is not
+  comparable between the two and is not a load measure.
+
+Memory: the game takes ~3.5 GB RSS plus ~1.8 GB of GPU memory; the Ally has 11.6 GB for the OS. With another
+project's stopped (SIGSTOP) emulator runs holding ~8 GB of GPU memory, a first attempt thrashed (shader workers stuck
+in disk reads, 51 s stalls) and the kernel OOM-killed plasmashell and another app; that run is void.
+
 ## First run
 
 The first start on a machine (or after a driver or game-data change) compiles 5337 shader stages before the title:

@@ -1,7 +1,7 @@
 ---
 id: 0003
 title: Import the user's save, try 60 fps and test for stutters
-status: in-progress
+status: done
 created: 2026-12-08
 ---
 
@@ -25,3 +25,6 @@ Progress (2026-12-08):
   lighting, water reflections, steam and HUD at full size; no missing or corrupt surfaces seen.
 - 2/3 on the Ally: the first attempt was void. Stopped (SIGSTOP) z3d runs of another project held ~8 GB of GPU
   memory, the game thrashed and the kernel OOM-killed plasmashell and another app. To rerun with no other GPU app alive.
+- 2/3 done on the Ally after the other project's runs ended: 60 fps holds 43 fps median walking, 2 frames over 50 ms
+  in 148 s; 30 fps steady with 9 hitches of 50-72 ms ([0004](../issues/0004-ally-30fps-sleepthread-hitches.md)).
+  Numbers in `docs/performance.md`.

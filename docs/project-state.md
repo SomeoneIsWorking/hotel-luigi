@@ -9,8 +9,10 @@ Current focus: none.
 | S003 | Runs on the Ally from the user's dump | verified | `tools.hotel perf --name ally-30fps`: title, cutscene, lobby | G001 |
 | S004 | Desktop and menu shortcuts on Fedora | verified | `tools.hotel install --host local` | G001 |
 | S005 | Desktop, menu and Steam shortcuts on the Ally | verified | `tools.hotel install`; Steam lists "Luigi's Mansion 3 (Hotel Luigi)" | G001 |
-| S006 | Ally frame rate, pacing and CPU/GPU load measured | partial | lobby at 30 and 60 fps, one run each (`docs/performance.md`); no walking/ghost stretch, no run-to-run spread | G002 |
-| S007 | 60 fps on the Ally | missing | 49 fps median in the lobby, GPU-bound ([0002](issues/0002-ally-60fps-gpu-bound.md)) | G002 |
+| S006 | Ally frame rate, pacing and CPU/GPU load measured | partial | lobby and the player's save (Sewer C, walking) at 30 and 60 fps, one run each (`docs/performance.md`); no ghost fight or room change, no run-to-run spread | G002 |
+| S008 | Player's save imported (both machines) | verified | `tools.hotel import-save`; GAME 1 loads in Sewer C | G001 |
+| S009 | Visuals on Fedora | verified | `perf --host local --scenario save` screenshots: lighting, reflections, HUD correct | G001 |
+| S007 | 60 fps on the Ally | missing | 49 fps median in the lobby, GPU-bound ([0002](issues/0002-ally-60fps-gpu-bound.md)); 43 fps walking from the save | G002 |
 
 ## Comparison baseline
 
