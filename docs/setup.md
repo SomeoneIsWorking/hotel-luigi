@@ -41,6 +41,8 @@ The build passes `CPATH=/usr/include/ffmpeg`: Fedora keeps the FFmpeg headers th
 `<libavformat/avformat.h>`.
 
 Shortcuts start `build/hotel-luigi-game --play` (the launcher skipping its screens); `F1` in game opens the settings.
+On a machine with Painted Wall, `install` also adds the menu entry to its library (`paintedwall games add`, kept on
+re-runs): Painted Wall lists only games added to it and never imports Steam shortcuts by itself.
 
 ## Measurement
 

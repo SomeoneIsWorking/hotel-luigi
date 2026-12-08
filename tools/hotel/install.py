@@ -56,6 +56,10 @@ def shortcuts(host: Host) -> None:
         f"cat > \"$HOME/.local/share/applications/{PRODUCT}.desktop\" <<EOF\n{entry}EOF\n"
         f"D=$(xdg-user-dir DESKTOP 2>/dev/null || echo \"$HOME/Desktop\"); mkdir -p \"$D\"\n"
         f"cp \"$HOME/.local/share/applications/{PRODUCT}.desktop\" \"$D/\"; chmod +x \"$D/{PRODUCT}.desktop\"\n"
+        # Painted Wall lists only games added to it; adding the same entry again keeps it.
+        "if command -v paintedwall > /dev/null; then\n"
+        f"    paintedwall games add \"$HOME/.local/share/applications/{PRODUCT}.desktop\" --title \"{DISPLAY_NAME}\"\n"
+        "fi\n"
     )
     if host.ssh == "ally":
         home = host.run('printf %s "$HOME"', capture=True)

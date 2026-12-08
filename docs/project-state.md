@@ -16,6 +16,7 @@ Current focus: S012 — waiting on the user's own play test on this PC (the user
 | S010 | FSR 3.1 frame generation on Linux | missing | dropped by the user while 60 runs fine here ([0006](plans/0006-native-fsr-frame-generation.md)); code parked on fork branch `fsr-framegen` | G002 |
 | S011 | Docked mode cheaper on the Ally | missing | [0007](plans/0007-optimize-docked-ally.md) | G002 |
 | S012 | Smooth docked 60 while playing on this PC | partial | 60 held, p99.9 26 ms, 1-2 presents over 2x per minute at fixed play moments (`docs/performance.md`; [0010](issues/0010-main-thread-off-cpu-hitches.md)) | G003 |
+| S013 | Listed in Painted Wall on both machines | verified | `install` adds the menu entry (`paintedwall games add`): own:19 here, own:2 on the Ally, runs `hotel-luigi-game --play`; search "Luigi" lists it beside the eden ROM | G001 |
 
 ## Comparison baseline
 
