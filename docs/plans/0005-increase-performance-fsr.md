@@ -16,7 +16,7 @@ generation on Linux. The settings comparison below is dropped.
 ## What upstream has (v0.2.27, `config/graphics.ini`, `runtime/nvn_vk_fsr.c`, `runtime/nvn_vk_fg.c`)
 
 - FSR 3.1 super resolution: yes on Linux. `upscaler = fsr3` with `upscaler_preset = native` (anti-aliasing at native size) or `quality |
-  fsr3_balanced | fsr3_performance | fsr3_ultra_performance` (draws at 1/1.5 .. 1/3 across and upscales; only when the
+  balanced | performance | ultra_performance` (draws at 1/1.5 .. 1/3 across and upscales; only when the
   output is 900p or more). Built from AMD's MIT GLSL in-tree; nothing to download.
 - FSR 3.1 frame generation: Windows only. It loads AMD's FidelityFX API DLLs (`amd_fidelityfx_framegeneration_vk.dll`);
   AMD ships no Linux build, and the code is under `#ifdef _WIN32`. DLSS frame generation is Windows too.
