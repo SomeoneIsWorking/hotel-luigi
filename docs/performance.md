@@ -68,6 +68,28 @@ one 74 ([0002](issues/0002-ally-60fps-gpu-bound.md)). Where the frame goes (`hlb
   game logic (`f_710073ab20`).
 - Workers 36-40 % busy each; render thread 26 % (draw preparation 3 ms per frame); audio (`AK::EventManager`) 11 %.
 
+## Playing from the save, every present (baseline for plans 0007 and 0009)
+
+Docked 1920x1080, `frame_rate = 60`, build `707f9dd`, 2026-12-08 17:13-17:25, two runs back to back
+(`perf --scenario save --name play60-a|play60-b --seconds 270 frame_rate=60`): after the menu presses Luigi plays for
+179 s (`perf.PLAY`: the room on the left stick with the Poltergust on and off, the flash tapped and charged, the burst;
+the camera is not turned, HL_SCRIPT has no right-stick key). Intervals are the runtime's own: every present over 25 ms
+(1.5x) is logged by HL_HITCH, so everything over 25 ms is exact and anything under reads "< 25".
+
+| Run | Host load1 (median) | Presents | p50 | p99 | p99.9 | Max | Over 1.5x (25 ms) per min | Over 2x (33.3 ms) per min | Over 50 ms |
+|---|---|---|---|---|---|---|---|---|---|
+| play60-a | 5.0 | 10569 in 179 s | < 25 ms | 26.7 ms | 32.0 ms | 467.3 ms | 160.6 | 3.4 | 6 |
+| play60-b | 3.8 | 10786 in 179 s | < 25 ms | < 25 ms | 27.9 ms | 608.0 ms | 11.4 | 2.0 | 4 |
+
+- Run-to-run spread is large: frames over 1.5x differ 14x between the runs, and run a had more host load. One run
+  per condition does not settle a change; compare against both.
+- The two worst presents (467 and 608 ms) are the same moment in both runs: the script got Luigi killed (health 49 to
+  20, then the loading screen and back at 99), so they are the game-over reload, not play.
+- The other presents over 50 ms are the main guest thread runnable but not on a CPU (HL_HITCH: "not on a CPU",
+  0 page faults) or blocked in an NVN call; no pipeline was created during play (0 and 1 "not made ahead"), so shader
+  or pipeline creation does not line up with the stutters ([0010](issues/0010-main-thread-off-cpu-hitches.md)).
+- The camera is never turned and the route depends on the room; the doors were not reached.
+
 Memory: the game takes ~3.5 GB RSS plus ~1.8 GB of GPU memory; the Ally has 11.6 GB for the OS. With another
 project's stopped (SIGSTOP) emulator runs holding ~8 GB of GPU memory, a first attempt thrashed (shader workers stuck
 in disk reads, 51 s stalls) and the kernel OOM-killed plasmashell and another app; that run is void.

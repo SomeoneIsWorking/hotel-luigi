@@ -3,7 +3,7 @@
 - new-game: upstream's scripted playtest from the title into the hotel lobby, measured in the lobby (from second 215);
 - save: the player's imported save (build/userdata/save) loaded from the title on a copy, then Luigi plays (walks the room
   with the vacuum, the flash and the burst); measured from the first step, with every frame over 1.5x the target frame time logged with
-  its cause (the runtime's HL_HITCH), every present interval of the walk (MangoHud, `frametimes`) and a full-size
+  its cause (the runtime's HL_HITCH), the present-interval summary of the play (`frametimes`) and a full-size
   screenshot every 10 s.
 
 Both add the game's per-second frame-time lines, user-space instructions retired (perf stat, whole process tree), and
@@ -114,7 +114,7 @@ def _save_run(name: str, seconds: int, settings: list[str]) -> str:
             env.append(shlex.quote(kv))
     nl = "\n"
     return f"""o=$PWD/build/playtest/{name}
-rm -rf "$o"; mkdir -p "$o/shots" "$o/user" "$o/mango" build/run
+rm -rf "$o"; mkdir -p "$o/shots" "$o/user" build/run
 cp config/graphics.ini "$o/graphics.ini"
 sed -i 's/^frame_time_overlay = .*/frame_time_overlay = on/' "$o/graphics.ini"
 {nl.join(ini)}
@@ -122,8 +122,7 @@ cp -r build/userdata/save "$o/user/save"
 r=$PWD/build/run
 env -C "$r" HL_SCRIPT={shlex.quote(save_script(seconds))} HL_SHOT_EVERY={rate * 10} HL_SHOT_SCALE=1 \\
     HL_HITCH={1500 // rate} HL_GRAPHICS_CONFIG="$o/graphics.ini" HL_USERDATA="$o/user" HL_SHOW=0 \\
-    HL_SHOT_DIR="$o/shots" HL_ROMFS="$PWD/targets/romfs" {frametimes.env('"$o/mango"', WALK_FROM, seconds - WALK_FROM)} \\
-    {" ".join(env)} \\
+    HL_SHOT_DIR="$o/shots" HL_ROMFS="$PWD/targets/romfs" {" ".join(env)} \\
     timeout -s KILL {seconds + 40} "$PWD/build/hotel-luigi-runtime" "$PWD/targets/exefs/main.elf" {seconds} \\
     > "$o/run.log" 2>&1
 """
@@ -159,9 +158,7 @@ mv build/perf/{name}.load build/perf/{name}.perfstat build/perf/{name}.summary {
     dest.mkdir(parents=True, exist_ok=True)
     skip = ["--exclude", "user"] + (["--exclude", "*.bmp"] if scenario == "new-game" else [])
     subprocess.run(["rsync", "-a", "--delete", *skip, host.rsync_target(out) + "/", f"{dest}/"], check=True)
-    print(summarize(dest, scenario))
-    if scenario == "save":
-        print(frametimes.report(dest / "mango", save_rate(settings)))
+    print(summarize(dest, scenario, save_rate(settings)))
 
 
 def _stretch_start(log: list[str], scenario: str) -> int:
@@ -189,7 +186,7 @@ def _frames(line: str) -> int:
     return int(line.split("(")[1].split()[0])
 
 
-def summarize(d: Path, scenario: str) -> str:
+def summarize(d: Path, scenario: str, rate: int) -> str:
     """Over the measured stretch: per-second frame times, frames over the hitch threshold and their causes, the
     runtime's pacing lines, instructions per frame, CPU and GPU load."""
     log = (d / "run.log").read_text(errors="replace").splitlines()
@@ -208,6 +205,7 @@ def summarize(d: Path, scenario: str) -> str:
         hitches = [float(x.split(" ms |")[0].split()[-1]) for x in stretch if x.startswith("hitch: frame ")]
         lines.append(f"frames over {armed[0].split()[3]} ms in the stretch: {len(hitches)}"
                      + (f", worst {max(hitches):.1f} ms, over 50 ms: {sum(h > 50 for h in hitches)}" if hitches else ""))
+        lines.append(frametimes.summary(stretch, rate, float(armed[0].split()[3])))
         lines += [x for x in log if x.startswith("hitch-cause:")][:6]
     lines += [x for x in log if "display" in x and ("refresh" in x or "frames" in x)][-4:]
     for x in (d / f"{d.name}.perfstat").read_text().splitlines():

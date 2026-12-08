@@ -27,12 +27,17 @@ input route for Hotel-Luigi and eden (the uinput script pad for both).
   menu presses Luigi plays from second 90 (`perf.PLAY`: the room on the left stick with the Poltergust on and off,
   the flash tapped and charged, the burst), never standing; HL_SCRIPT is the input (a script pad cannot reach a game
   on the Ally: Painted Wall grabs every pad by the user's design).
-- Every present of the play is logged by MangoHud (`frametimes`): p50, p99, p99.9, max and presents over 1.5x and 2x
-  the target per minute; at least two runs, with their spread.
+- Present intervals from the runtime's own log (`frametimes`: the per-second frame counts and HL_HITCH's every present
+  over 1.5x): p50, p99, p99.9, max and presents over 1.5x and 2x the target per minute; at least two runs, with their
+  spread.
 - The camera (right stick) has no script key in upstream's HL_SCRIPT, so it is not turned.
 
 ## Progress
 
-- 2026-12-08: MangoHud present logging added to `perf --scenario save`; the play script replaces the square walk.
+- 2026-12-08: the play script replaces the square walk. MangoHud was tried as the present log and wrote no file in
+  the hidden window's runs, so the runtime's own log is the instrument.
+- 2026-12-08: baseline measured, two runs (`docs/performance.md`, Playing from the save): p99.9 32.0 / 27.9 ms, over
+  2x 3.4 / 2.0 per minute; the slow presents are mostly the main thread off the CPU ([0010](../issues/0010-main-thread-off-cpu-hitches.md)).
+  Open: the camera is not turned and the doors were not reached; the script gets Luigi killed once.
 - 2026-12-08: the eden side is dropped (the user, answering whether to run both visibly through Painted Wall: "you
   don't need to do eden vs Hotel-Luigi comparison"); the eden harness was removed before it landed.

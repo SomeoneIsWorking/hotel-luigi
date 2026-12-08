@@ -44,8 +44,9 @@ Shortcuts start `build/hotel-luigi-game --play` (the launcher skipping its scree
 
 ## Measurement
 
-`perf --scenario save` loads the imported save on a copy (title, Story, the file, Load), then walks Luigi a square on
-the left stick from second 90; every frame over 1.5x the target frame time is logged with its cause (`HL_HITCH`),
+`perf --scenario save` loads the imported save on a copy (title, Story, the file, Load), then plays from second 90 (`perf.PLAY`:
+the left stick with the Poltergust, the flash and the burst); every frame over 1.5x the target frame time is logged with
+its cause (`HL_HITCH`) and the summary gives p50, p99, p99.9, max and presents over 1.5x and 2x per minute (`frametimes`),
 a full-size screenshot is taken every 10 s, and the game's RSS and GPU memory (DRM fdinfo) are sampled.
 
 `perf` (scenario `new-game`) runs upstream's `scripts/playtest.sh` in the install: a hidden-window scripted run from the title screen
