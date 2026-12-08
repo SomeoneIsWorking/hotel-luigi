@@ -1,4 +1,4 @@
-"""Installs the built game into ~/Games/hotel-luigi on a host and gives it menu, Desktop and (on the Ally) Steam
+"""Installs the built game into Games/hotel-luigi in a host's home folder and gives it menu, Desktop and (on the Ally) Steam
 shortcuts. The player's settings (config/) and saves (build/userdata) in an existing install are kept."""
 
 from __future__ import annotations

@@ -9,7 +9,7 @@ The user (2026-12-08, Fedora): "second is Luigi Mansion 3 recomp, I saw a video 
 hotel-luigi is mature enough to run the game with good performance, set it up on here and Ally,
 test its performance on Ally".
 
-Game files: `<drive>/ROM/Switch/Luigi’s Mansion 3 [NSP + Update 1.4.0 + Multi Player Packs]/`
+Game files: `ROM/Switch/Luigi’s Mansion 3 [NSP + Update 1.4.0 + Multi Player Packs]/` on this machine's ROM drive
 here, the same folder under `~/ROM/Switch/` on the Ally.
 
 Elements:

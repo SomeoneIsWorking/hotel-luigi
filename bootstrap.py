@@ -1,4 +1,4 @@
-"""Starts Luigi's Mansion 3 (hotel-luigi) on this machine: the installed build in ~/Games/hotel-luigi.
+"""Starts Luigi's Mansion 3 (hotel-luigi) on this machine: the installed build in Games/hotel-luigi in the home folder.
 
 Without an install it builds here from the user's dump and installs it first. Arguments go to the game's launcher."""
 

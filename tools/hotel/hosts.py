@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import shlex
 import subprocess
 from dataclasses import dataclass
@@ -11,6 +12,8 @@ REPO = Path(__file__).resolve().parents[2]
 UPSTREAM = REPO / "upstream"
 PRODUCT = "hotel-luigi"
 DISPLAY_NAME = "Luigi's Mansion 3 (Hotel Luigi)"
+# This machine's ROM folder (laid out <System>/<game>/); HOTEL_ROM_ROOT when it is not ROM in the home folder.
+ROM_ROOT = os.environ.get("HOTEL_ROM_ROOT", "ROM")
 GAME_DIR_NAME = "Luigi’s Mansion 3 [NSP + Update 1.4.0 + Multi Player Packs]"
 BASE_NSP = "Luigi’s Mansion 3 [0100DCA0064A6000].nsp"
 UPDATE_NSP = "Luigi’s Mansion 3 [0100DCA0064A6800][US][v327680][CR-13].nsp"
@@ -54,7 +57,7 @@ LOCAL = Host(
     ssh=None,
     box=None,
     work=str(REPO / "build" / "upstream"),
-    rom_dir="<drive>/ROM/Switch/" + GAME_DIR_NAME,
+    rom_dir=f"{ROM_ROOT}/Switch/{GAME_DIR_NAME}",
     keys=".local/share/eden/keys/prod.keys",
 )
 ALLY = Host(

@@ -20,7 +20,7 @@ plugin and MCP server for an agent session opened inside `upstream/`; never star
 | | Build tree | Install | Dump | Keys |
 |---|---|---|---|---|
 | Ally (`ssh ally`) | `~/agents/hotel-luigi/upstream` (built in `my-distrobox`) | `~/Games/hotel-luigi` | `~/ROM/Switch/Luigi’s Mansion 3 [...]/` | `~/.local/share/eden/keys/prod.keys` |
-| Fedora | `build/upstream` (only on a fresh-clone `./run.sh` without an install) | `~/Games/hotel-luigi` | `<drive>/ROM/Switch/Luigi’s Mansion 3 [...]/` | same |
+| Fedora | `build/upstream` (only on a fresh-clone `./run.sh` without an install) | `~/Games/hotel-luigi` | `$HOTEL_ROM_ROOT/Switch/Luigi’s Mansion 3 [...]/` (this machine's ROM drive) | same |
 
 Builds run on the Ally; Fedora's install is copied from the Ally's build tree (same Fedora release and libraries), so
 this machine never compiles the game. The install holds the runtime, launcher, `targets/` and `scripts/`, not build
