@@ -60,15 +60,15 @@ HL_LPROF=120,60,lprof.txt HL_VK_GPUTIME=1 HL_VK_PASSTIME=1`), host load1 3.5 med
 |---|---|---|---|---|---|
 | 60 / 49 | 16.67 / 17.56 / 22.14 ms | 50 of 9051 | 0 | 236 % | 13.0 ms |
 
-The 43 fps above was host contention: that run attributed 2567 slow frames to the main thread being off the CPU, this
-one 74 ([0002](issues/0002-ally-60fps-gpu-bound.md)). Where the frame goes (`hlbuild lprof`, 60 s; GPU passes):
+The 43 fps above is put down to host load (load1 6.4 against 3.5; [0002](issues/0002-ally-60fps-gpu-bound.md)); HL_HITCH's
+"off the CPU" counts were a stub on Linux and are not evidence ([0010](issues/0010-main-thread-off-cpu-hitches.md)). Where the frame goes (`hlbuild lprof`, 60 s; GPU passes):
 
 - GPU 13.0 ms: the 1920x1080 scene passes 4.6 + 1.5 + 1.4 ms, a full-screen 3-target pass 0.76 ms, the rest small.
 - Main guest thread 98.7 % busy; 20 % of it in a job-counter spin-wait (`f_71007a9b90`, guest 0x71007a9d4c), 12 % in
   game logic (`f_710073ab20`).
 - Workers 36-40 % busy each; render thread 26 % (draw preparation 3 ms per frame); audio (`AK::EventManager`) 11 %.
 
-## Playing from the save, every present (baseline for plans 0007 and 0009)
+## Playing from the save, every present (Ally)
 
 Docked 1920x1080, `frame_rate = 60`, build `707f9dd`, 2026-12-08 17:13-17:25, two runs back to back
 (`perf --scenario save --name play60-a|play60-b --seconds 270 frame_rate=60`): after the menu presses Luigi plays for
@@ -85,8 +85,8 @@ the camera is not turned, HL_SCRIPT has no right-stick key). Intervals are the r
   per condition does not settle a change; compare against both.
 - The two worst presents (467 and 608 ms) are the same moment in both runs: the script got Luigi killed (health 49 to
   20, then the loading screen and back at 99), so they are the game-over reload, not play.
-- The other presents over 50 ms are the main guest thread runnable but not on a CPU (HL_HITCH: "not on a CPU",
-  0 page faults) or blocked in an NVN call; no pipeline was created during play (0 and 1 "not made ahead"), so shader
+- The other presents over 50 ms are the main guest thread in lifted code or an NVN call (HL_HITCH's "not on a CPU"
+  and "blocked" were stubs on Linux in this build, [0010](issues/0010-main-thread-off-cpu-hitches.md)); no pipeline was created during play (0 and 1 "not made ahead"), so shader
   or pipeline creation does not line up with the stutters ([0010](issues/0010-main-thread-off-cpu-hitches.md)).
 - The camera is never turned and the route depends on the room; the doors were not reached.
 
@@ -98,3 +98,17 @@ in disk reads, 51 s stalls) and the kernel OOM-killed plasmashell and another ap
 
 The first start on a machine (or after a driver or game-data change) compiles 5337 shader stages before the title:
 99 s on the Ally, 221 s on Fedora (RX 6700 XT, under other agents' build load). Later starts read the pipeline cache.
+
+## Playing from the save on this PC (primary target)
+
+RX 6700 XT, same build `707f9dd`, docked 1920x1080, `frame_rate = 60`, the same play script, 2026-12-08 17:40-17:52:
+
+| Run | Host load1 (median) | Presents | p50 | p99 | p99.9 | Max | Over 1.5x per min | Over 2x per min | Over 50 ms |
+|---|---|---|---|---|---|---|---|---|---|
+| pc-play60-a | 3.9 | 10744 in 178 s | < 25 ms | < 25 ms | 26.0 ms | 311.2 ms | 7.4 | 1.7 | 4 |
+| pc-play60-b | 3.8 | 10814 in 179 s | < 25 ms | < 25 ms | 25.7 ms | 313.0 ms | 7.0 | 1.0 | 2 |
+
+- The two runs agree (unlike the Ally's). The max is the game-over reload (the script gets Luigi killed); the other
+  presents over 2x fall at the same play times in both runs (about 97 s, 201-207 s and 227 s), in the main thread's
+  job-system code ([0010](issues/0010-main-thread-off-cpu-hitches.md)).
+- GPU busy 63 % median; game CPU ~2 cores.
