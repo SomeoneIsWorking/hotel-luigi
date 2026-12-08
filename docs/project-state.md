@@ -8,7 +8,7 @@ Current focus: S012 — waiting on the user's own play test on this PC (the user
 | S002 | Runs on Fedora from the user's dump | verified | `tools.hotel perf --host local --name fedora`: title, cutscene, hotel (copied from the Ally's build) | G001 |
 | S003 | Runs on the Ally from the user's dump | verified | `tools.hotel perf --name ally-30fps`: title, cutscene, lobby | G001 |
 | S004 | Desktop and menu shortcuts on Fedora | verified | `tools.hotel install --host local` | G001 |
-| S005 | Desktop and menu shortcuts on the Ally | verified | `tools.hotel install`: the Ally install runs the pinned fork `4e4e3ca` (2026-12-08); menu and Desktop entries present (no Steam shortcut by the user's word, 2026-12-08); config and save kept | G001 |
+| S005 | Desktop and menu shortcuts on the Ally | verified | `tools.hotel install`: the Ally install runs the pinned fork `801860f` (2026-12-09); menu and Desktop entries present (no Steam shortcut by the user's word, 2026-12-08); config and save kept | G001 |
 | S006 | Ally frame rate, pacing and CPU/GPU load measured | partial | lobby and the player's save (Sewer C, walking) at 30 and 60 fps, one run each (`docs/performance.md`); no ghost fight or room change, no run-to-run spread | G002 |
 | S008 | Player's save imported (both machines) | verified | `tools.hotel import-save`; GAME 1 loads in Sewer C | G001 |
 | S009 | Visuals on Fedora | verified | `perf --host local --scenario save` screenshots: lighting, reflections, HUD correct | G001 |
@@ -21,7 +21,7 @@ Current focus: S012 — waiting on the user's own play test on this PC (the user
 | S015 | Frame rate changes apply without a restart | verified | 30 -> 60 mid-play on this PC, fork `514640f`; 60 -> 30 not shown ([0013](plans/0013-frame-rate-applies-live.md)) | G003 |
 | S016 | Upscaler provider and preset are separate settings | verified | panel rows on this PC, FSR 3.1 at the chosen preset, fork `4e4e3ca` ([0014](plans/0014-upscaler-provider-and-preset.md)) | G003 |
 | S017 | Resolution row is the output; the preset shows its render height | verified | panel on this PC ([0015](plans/0015-output-resolution-then-upscaling.md)) | G003 |
-| S018 | Resolution can match the display | missing | asked for by the user ([0016](plans/0016-resolution-match-display.md)) | G003 |
+| S018 | Resolution can match the display | verified | 1800p window on this PC, fork `801860f`; a live resize not shown ([0016](plans/0016-resolution-match-display.md)) | G003 |
 
 ## Comparison baseline
 
