@@ -1,6 +1,6 @@
 # Project state
 
-Current focus: S012 — waiting on the user's own play test on this PC (the user, 2026-12-08: "I will play test this later").
+Current focus: S016 — the upscaler provider and preset as two settings ([0014](plans/0014-upscaler-provider-and-preset.md)).
 
 | ID | Capability | State | Evidence / dependency | Goals |
 |----|------------|-------|-----------------------|-------|
@@ -19,6 +19,7 @@ Current focus: S012 — waiting on the user's own play test on this PC (the user
 | S013 | Listed in Painted Wall on both machines | verified | `install` adds the menu entry (`paintedwall games add`): own:19 here, own:2 on the Ally, runs `hotel-luigi-game --play`; search "Luigi" lists it beside the eden ROM | G001 |
 | S014 | Upscaler list offers only what the device can run | verified | [0012](issues/0012-upscaler-options-not-filtered-by-device.md) | G003 |
 | S015 | Frame rate changes apply without a restart | verified | 30 -> 60 mid-play on this PC, fork `514640f`; 60 -> 30 not shown ([0013](plans/0013-frame-rate-applies-live.md)) | G003 |
+| S016 | Upscaler provider and preset are separate settings | missing | asked for by the user ([0014](plans/0014-upscaler-provider-and-preset.md)) | G003 |
 
 ## Comparison baseline
 
