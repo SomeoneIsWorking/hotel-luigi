@@ -1,9 +1,10 @@
 """One measured run of the installed game on a host, hidden window, in one of two scenarios:
 
 - new-game: upstream's scripted playtest from the title into the hotel lobby, measured in the lobby (from second 215);
-- save: the player's imported save (build/userdata/save) loaded from the title on a copy, then Luigi walks a square on
-  the left stick; measured from the first walking step, with every frame over 1.5x the target frame time logged with
-  its cause (the runtime's HL_HITCH) and a full-size screenshot every 10 s.
+- save: the player's imported save (build/userdata/save) loaded from the title on a copy, then Luigi plays (walks the room
+  with the vacuum, the flash and the burst); measured from the first step, with every frame over 1.5x the target frame time logged with
+  its cause (the runtime's HL_HITCH), every present interval of the walk (MangoHud, `frametimes`) and a full-size
+  screenshot every 10 s.
 
 Both add the game's per-second frame-time lines, user-space instructions retired (perf stat, whole process tree), and
 the game process's CPU and the GPU's busy share sampled once a second. Results go to build/playtest/<name>/ on the
@@ -15,6 +16,7 @@ import shlex
 import subprocess
 from pathlib import Path
 
+from . import frametimes
 from .hosts import REPO, Host
 
 SAMPLER = r"""
@@ -81,34 +83,38 @@ LOBBY_FROM = 215
 # save: title, the news, Story, the file, Load (the presses of upstream's from= mode), then the walk.
 SAVE_MENU = " ".join(f"{t}:Z" for t in range(20, 80, 5))
 WALK_FROM = 90
-WALK = ("u", "r", "d", "l")
-WALK_STEP = 4
+# save: playing, not standing: the left stick round the room with the Poltergust (S = ZR) on and off, the flash (Z = A,
+# a tap and a charged hold) and the burst (X = B); keys as upstream's HL_SCRIPT. One cycle is 20 s.
+PLAY = ((4, "uS"), (0.3, "Z"), (3, "r"), (3, "dS"), (0.3, "X"), (3, "l"), (1.5, "Z"), (2, "uS"), (2.9, "rS"))
 
 
 def save_script(seconds: int) -> str:
     steps = [SAVE_MENU]
-    t = WALK_FROM
-    while t + WALK_STEP <= seconds:
-        steps.append(f"{t}+{WALK_STEP}:{WALK[(t - WALK_FROM) // WALK_STEP % len(WALK)]}")
-        t += WALK_STEP
+    t, i = float(WALK_FROM), 0
+    while t + PLAY[i % len(PLAY)][0] <= seconds:
+        dur, keys = PLAY[i % len(PLAY)]
+        steps.append(f"{t:g}+{dur:g}:{keys}")
+        t, i = t + dur, i + 1
     return " ".join(steps)
+
+
+def save_rate(settings: list[str]) -> int:
+    return next((int(kv.split("=", 1)[1]) for kv in settings if kv.startswith("frame_rate=")), 30)
 
 
 def _save_run(name: str, seconds: int, settings: list[str]) -> str:
     """The save scenario's game run, from the install root, laid out as upstream playtest.sh lays out its runs."""
-    rate = 30
+    rate = save_rate(settings)
     ini, env = [], []
     for kv in settings:
         k, v = kv.split("=", 1)
         if k.islower():
             ini.append(f"sed -i 's|^{k} = .*|{k} = {v}|' \"$o/graphics.ini\"")
-            if k == "frame_rate":
-                rate = int(v)
         else:
             env.append(shlex.quote(kv))
     nl = "\n"
     return f"""o=$PWD/build/playtest/{name}
-rm -rf "$o"; mkdir -p "$o/shots" "$o/user" build/run
+rm -rf "$o"; mkdir -p "$o/shots" "$o/user" "$o/mango" build/run
 cp config/graphics.ini "$o/graphics.ini"
 sed -i 's/^frame_time_overlay = .*/frame_time_overlay = on/' "$o/graphics.ini"
 {nl.join(ini)}
@@ -116,7 +122,8 @@ cp -r build/userdata/save "$o/user/save"
 r=$PWD/build/run
 env -C "$r" HL_SCRIPT={shlex.quote(save_script(seconds))} HL_SHOT_EVERY={rate * 10} HL_SHOT_SCALE=1 \\
     HL_HITCH={1500 // rate} HL_GRAPHICS_CONFIG="$o/graphics.ini" HL_USERDATA="$o/user" HL_SHOW=0 \\
-    HL_SHOT_DIR="$o/shots" HL_ROMFS="$PWD/targets/romfs" {" ".join(env)} \\
+    HL_SHOT_DIR="$o/shots" HL_ROMFS="$PWD/targets/romfs" {frametimes.env('"$o/mango"', WALK_FROM, seconds - WALK_FROM)} \\
+    {" ".join(env)} \\
     timeout -s KILL {seconds + 40} "$PWD/build/hotel-luigi-runtime" "$PWD/targets/exefs/main.elf" {seconds} \\
     > "$o/run.log" 2>&1
 """
@@ -153,13 +160,15 @@ mv build/perf/{name}.load build/perf/{name}.perfstat build/perf/{name}.summary {
     skip = ["--exclude", "user"] + (["--exclude", "*.bmp"] if scenario == "new-game" else [])
     subprocess.run(["rsync", "-a", "--delete", *skip, host.rsync_target(out) + "/", f"{dest}/"], check=True)
     print(summarize(dest, scenario))
+    if scenario == "save":
+        print(frametimes.report(dest / "mango", save_rate(settings)))
 
 
 def _stretch_start(log: list[str], scenario: str) -> int:
     """Index of the first log line of the measured stretch."""
     if scenario == "save":
         for i, line in enumerate(log):
-            if line.startswith("input script: t=") and line.endswith(f"keys {WALK[0]}"):
+            if line.startswith("input script: t=") and line.endswith(f"keys {PLAY[0][1]}"):
                 return i
         return len(log)
     seen = 0

@@ -12,7 +12,7 @@ runtime translates the game's Maxwell shaders to GLSL while it runs (`runtime/mx
 
 ## Design
 
-1. The per-frame baseline first ([0008](0008-smoothness-vs-eden.md)), so every gain is shown against it.
+1. The per-frame baseline first ([0008](0008-smoothness-while-playing.md)), so every gain is shown against it.
 2. Find the shaders that cost the most GPU time (`HL_VK_PASSTIME`, per pass and pipeline), and those that line up
    with stutters in the baseline (translation or pipeline creation at a slow present).
 3. Only those get hand-written native shaders that do the same work more cheaply, each proven against the translated
