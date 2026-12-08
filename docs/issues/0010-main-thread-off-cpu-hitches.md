@@ -1,6 +1,6 @@
 ---
 id: 0010
-title: Slow presents with the main guest thread runnable but off the CPU
+title: Slow presents with the main guest thread waiting in the game's job system
 status: investigating
 symptom: while playing docked at 60 on the Ally, most presents over 25 ms and most over 50 ms are the main guest thread not running
 state_items: [S007, S011]
@@ -33,3 +33,15 @@ On this PC with the old build (`pc-play60-a`, `pc-play60-b`) the slow presents f
 runs (about 97 s, 201-207 s, 225-227 s), in the main thread's job-system functions (`f_71007aa270`, `f_71007aa1b0`,
 `f_71007a91e0`): a property of the game's work at those moments, not of host load. Next: a run on a quiet PC with
 the fixed attribution.
+
+## With real attribution (2026-12-08)
+
+`1221dbc` fixed the system and process counters, but the watchdog's handle to the main thread came from
+`DuplicateHandle`, also a stub on Linux, so per-thread CPU time still read 0. `783eb1c` makes `DuplicateHandle` of the
+current thread real. Run `pc-diag-e` (this PC, load1 15.5, so a diagnostic, not a baseline): every slow present now
+shows the main thread on the CPU in the job system (`f_71007a9b20`, `f_71007aa1b0`, `f_71007aa270`, `f_71007a91e0`,
+the job-wait loop of `f_71007a9b90` among them) or briefly in `nn::os::SignalLightEvent`, while system CPU is 70-98 %
+busy. So the main thread is waiting for the game's worker jobs to finish; the workers' time is what is late, and it
+is host-load sensitive (the workers are ordinary host threads). On a quiet PC the same waits remain at a few fixed
+play moments (about 97 s and 201-214 s of the script). The presents of 500-670 ms at 224-227 s are the game-over
+reload (16-21 thousand page faults, `nvnTextureFinalize`), not play.
