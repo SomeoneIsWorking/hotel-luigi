@@ -51,6 +51,23 @@ stays mostly inside Sewer C (walls stop the square), so it is one room.
 - GPU busy % reads 89 at 30 fps and 68 at 60 fps here: the GPU clocks down when it has slack, so busy % is not
   comparable between the two and is not a load measure.
 
+### Re-measured on a quiet Ally (docked 60, profilers on)
+
+Same build and settings, 16:38 (`perf --scenario save --name prof-docked60 --seconds 240 frame_rate=60
+HL_LPROF=120,60,lprof.txt HL_VK_GPUTIME=1 HL_VK_PASSTIME=1`), host load1 3.5 median against 6.4 in the run above:
+
+| fps per second (median / min) | Frame time per second p50 / p99 / worst | Frames over 25 ms | Over 50 ms | Game CPU (median) | GPU time per frame |
+|---|---|---|---|---|---|
+| 60 / 49 | 16.67 / 17.56 / 22.14 ms | 50 of 9051 | 0 | 236 % | 13.0 ms |
+
+The 43 fps above was host contention: that run attributed 2567 slow frames to the main thread being off the CPU, this
+one 74 ([0002](issues/0002-ally-60fps-gpu-bound.md)). Where the frame goes (`hlbuild lprof`, 60 s; GPU passes):
+
+- GPU 13.0 ms: the 1920x1080 scene passes 4.6 + 1.5 + 1.4 ms, a full-screen 3-target pass 0.76 ms, the rest small.
+- Main guest thread 98.7 % busy; 20 % of it in a job-counter spin-wait (`f_71007a9b90`, guest 0x71007a9d4c), 12 % in
+  game logic (`f_710073ab20`).
+- Workers 36-40 % busy each; render thread 26 % (draw preparation 3 ms per frame); audio (`AK::EventManager`) 11 %.
+
 Memory: the game takes ~3.5 GB RSS plus ~1.8 GB of GPU memory; the Ally has 11.6 GB for the OS. With another
 project's stopped (SIGSTOP) emulator runs holding ~8 GB of GPU memory, a first attempt thrashed (shader workers stuck
 in disk reads, 51 s stalls) and the kernel OOM-killed plasmashell and another app; that run is void.

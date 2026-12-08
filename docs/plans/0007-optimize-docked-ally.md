@@ -1,7 +1,7 @@
 ---
 id: 0007
 title: Make the game cheaper in docked mode on the Ally
-status: planned
+status: in-progress
 created: 2026-12-08
 ---
 
@@ -18,3 +18,15 @@ the Ally (`docs/performance.md`), with the game using ~3 cores and the GPU busy.
    GPU's passes per frame (`HL_VK_GPUTIME`, `HL_VK_PASSTIME`, the `nvn_vk_perf:` split), from the save.
 2. Take the largest owner first; remove needless work there (not settings, not lower quality), each change counted
    against the run-to-run spread.
+
+## Progress
+
+1. Profiled 2026-12-08 (`prof-docked60`, Ally, quiet, docked 60 from the save; `docs/performance.md`). The frame is
+   held at 60; the 43 fps baseline above was host contention ([0002](../issues/0002-ally-60fps-gpu-bound.md)).
+   - GPU: 13.0 ms per frame of 16.7. The 1920x1080 scene passes are 59 % of it (4.6, 1.5 and 1.4 ms).
+   - Main guest thread: 98.7 % busy. 20 % of its samples are innermost in `f_71007a9b90`, whose tail
+     (guest 0x71007a9d4c-0x71007a9d54) spins on a load-acquire of a job counter until the workers finish: needless
+     work that burns a core of the APU's shared power budget.
+   - Workers 1 and 2: 36-40 % busy each; render thread 26 %, 3 ms per frame preparing draws.
+2. Next: the job-wait spin, as a general lifter rule (a loop that only re-reads one location waits instead of
+   spinning), counted in instructions:u and CPU against a repeat run.

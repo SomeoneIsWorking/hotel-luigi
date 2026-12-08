@@ -12,7 +12,7 @@ Current focus: S010.
 | S006 | Ally frame rate, pacing and CPU/GPU load measured | partial | lobby and the player's save (Sewer C, walking) at 30 and 60 fps, one run each (`docs/performance.md`); no ghost fight or room change, no run-to-run spread | G002 |
 | S008 | Player's save imported (both machines) | verified | `tools.hotel import-save`; GAME 1 loads in Sewer C | G001 |
 | S009 | Visuals on Fedora | verified | `perf --host local --scenario save` screenshots: lighting, reflections, HUD correct | G001 |
-| S007 | 60 fps on the Ally | missing | 49 fps median in the lobby, cause not investigated ([0002](issues/0002-ally-60fps-gpu-bound.md)); 43 fps walking from the save | G002 |
+| S007 | 60 fps on the Ally | partial | docked 60 held walking from the save on a quiet Ally (60 median, no frame over 50 ms; [0002](issues/0002-ally-60fps-gpu-bound.md)); one run, lobby not re-measured | G002 |
 | S010 | FSR 3.1 frame generation on Linux | missing | [0006](plans/0006-native-fsr-frame-generation.md) | G002 |
 | S011 | Docked mode cheaper on the Ally | missing | [0007](plans/0007-optimize-docked-ally.md) | G002 |
 
