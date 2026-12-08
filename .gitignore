@@ -1,0 +1,5 @@
+build/
+scratch/
+env-assets/
+*.nsp
+*.xci
