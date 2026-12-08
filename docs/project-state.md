@@ -8,7 +8,7 @@ Current focus: S012 — waiting on the user's own play test on this PC (the user
 | S002 | Runs on Fedora from the user's dump | verified | `tools.hotel perf --host local --name fedora`: title, cutscene, hotel (copied from the Ally's build) | G001 |
 | S003 | Runs on the Ally from the user's dump | verified | `tools.hotel perf --name ally-30fps`: title, cutscene, lobby | G001 |
 | S004 | Desktop and menu shortcuts on Fedora | verified | `tools.hotel install --host local` | G001 |
-| S005 | Desktop, menu and Steam shortcuts on the Ally | verified | `tools.hotel install`; Steam lists "Luigi's Mansion 3 (Hotel Luigi)" | G001 |
+| S005 | Desktop, menu and Steam shortcuts on the Ally | verified | `tools.hotel install`: the Ally install runs the pinned fork `783eb1c` (same files as its build tree, 2026-12-08 18:21); menu and Desktop entries and the Steam shortcut "Luigi's Mansion 3 (Hotel Luigi)" present; config and save kept | G001 |
 | S006 | Ally frame rate, pacing and CPU/GPU load measured | partial | lobby and the player's save (Sewer C, walking) at 30 and 60 fps, one run each (`docs/performance.md`); no ghost fight or room change, no run-to-run spread | G002 |
 | S008 | Player's save imported (both machines) | verified | `tools.hotel import-save`; GAME 1 loads in Sewer C | G001 |
 | S009 | Visuals on Fedora | verified | `perf --host local --scenario save` screenshots: lighting, reflections, HUD correct | G001 |
