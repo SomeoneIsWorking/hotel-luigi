@@ -20,6 +20,7 @@ Current focus: S012 — waiting on the user's own play test on this PC (the user
 | S014 | Upscaler list offers only what the device can run | verified | [0012](issues/0012-upscaler-options-not-filtered-by-device.md) | G003 |
 | S015 | Frame rate changes apply without a restart | verified | 30 -> 60 mid-play on this PC, fork `514640f`; 60 -> 30 not shown ([0013](plans/0013-frame-rate-applies-live.md)) | G003 |
 | S016 | Upscaler provider and preset are separate settings | verified | panel rows on this PC, FSR 3.1 at the chosen preset, fork `4e4e3ca` ([0014](plans/0014-upscaler-provider-and-preset.md)) | G003 |
+| S017 | Resolution row is the output; the preset shows its render height | missing | asked for by the user ([0015](plans/0015-output-resolution-then-upscaling.md)) | G003 |
 
 ## Comparison baseline
 
