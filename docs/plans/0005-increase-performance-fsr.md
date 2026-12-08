@@ -15,7 +15,7 @@ generation on Linux. The settings comparison below is dropped.
 
 ## What upstream has (v0.2.27, `config/graphics.ini`, `runtime/nvn_vk_fsr.c`, `runtime/nvn_vk_fg.c`)
 
-- FSR 3.1 super resolution: yes on Linux. `upscaler = fsr3` (anti-aliasing at native size) or `fsr3_quality |
+- FSR 3.1 super resolution: yes on Linux. `upscaler = fsr3` with `upscaler_preset = native` (anti-aliasing at native size) or `quality |
   fsr3_balanced | fsr3_performance | fsr3_ultra_performance` (draws at 1/1.5 .. 1/3 across and upscales; only when the
   output is 900p or more). Built from AMD's MIT GLSL in-tree; nothing to download.
 - FSR 3.1 frame generation: Windows only. It loads AMD's FidelityFX API DLLs (`amd_fidelityfx_framegeneration_vk.dll`);
@@ -27,7 +27,7 @@ All runs so far used `console_mode = docked` (scenes at 1920x1080). At `frame_ra
 (`perf --scenario save`), measure each against the docked baseline (43 fps median):
 
 1. `console_mode = handheld` (scenes at 1280x720);
-2. `upscaler = fsr3_quality` (docked, drawn at 1280x720, FSR 3.1 to 1080p);
+2. `upscaler = fsr3`, `upscaler_preset = quality` (docked, drawn at 1280x720, FSR 3.1 to 1080p);
 3. `resolution_scale = 0.75` (1440x810).
 
 Each new setting translates shaders on its first start, so each gets one unmeasured warm-up run first. The best one
