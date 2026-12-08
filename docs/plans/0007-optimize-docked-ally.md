@@ -30,3 +30,9 @@ the Ally (`docs/performance.md`), with the game using ~3 cores and the GPU busy.
    - Workers 1 and 2: 36-40 % busy each; render thread 26 %, 3 ms per frame preparing draws.
 2. Next: the job-wait spin, as a general lifter rule (a loop that only re-reads one location waits instead of
    spinning), counted in instructions:u and CPU against a repeat run.
+
+The user (2026-12-08, Fedora), on the per-present baseline: "If it runs fine, no stutters and such then you can leave
+it". The frame rate holds docked at 60; what keeps it from "fine" is the stutter of
+[0010](../issues/0010-main-thread-off-cpu-hitches.md) (2-3 presents over 2x per minute, a few over 50 ms). So 0010
+comes first; the spin-wait and GPU work here, and [0009](0009-native-heavy-shaders.md), wait on its result and are
+dropped if play shows no stutters once it is fixed.
