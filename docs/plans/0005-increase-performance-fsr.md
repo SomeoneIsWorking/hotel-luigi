@@ -26,3 +26,7 @@ All runs so far used `console_mode = docked` (scenes at 1920x1080). At `frame_ra
 
 Each new setting translates shaders on its first start, so each gets one unmeasured warm-up run first. The best one
 becomes the Ally install's `config/graphics.ini` default if the user wants it.
+
+Progress (2026-12-08): the first batch in the Ally slot failed on a run name with a space (the tool now refuses
+such names); the rerun was stopped by Claude Code when Fedora ran critically low on memory, before any warm-up
+finished. No measurements yet; rerun the three warm-ups and measured runs in a new Ally slot.

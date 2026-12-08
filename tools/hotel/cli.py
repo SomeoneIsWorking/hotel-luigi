@@ -3,9 +3,16 @@
 from __future__ import annotations
 
 import argparse
+import re
 
 from . import build, install, perf, saves
 from .hosts import HOSTS
+
+
+def run_name(v: str) -> str:
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", v):
+        raise argparse.ArgumentTypeError(f"{v!r}: letters, digits, '.', '_' and '-' only")
+    return v
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -23,7 +30,7 @@ def main(argv: list[str] | None = None) -> int:
     m.add_argument("--host", choices=HOSTS, default="ally")
     m.add_argument("--scenario", choices=perf.SCENARIOS, default="new-game",
                    help="new-game: title to the lobby; save: the imported save, walking")
-    m.add_argument("--name", required=True, help="run name (a folder under build/playtest/ on the host)")
+    m.add_argument("--name", required=True, type=run_name, help="run name (a folder under build/playtest/ on the host)")
     m.add_argument("--seconds", type=int, default=300)
     m.add_argument("settings", nargs="*", help="graphics.ini key=value pairs or VAR=value, as upstream playtest.sh")
     a = p.parse_args(argv)
