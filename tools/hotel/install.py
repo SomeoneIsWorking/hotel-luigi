@@ -55,8 +55,14 @@ def shortcuts(host: Host) -> None:
         f"cat > \"$HOME/.local/share/applications/{PRODUCT}.desktop\" <<EOF\n{entry}EOF\n"
         f"D=$(xdg-user-dir DESKTOP 2>/dev/null || echo \"$HOME/Desktop\"); mkdir -p \"$D\"\n"
         f"cp \"$HOME/.local/share/applications/{PRODUCT}.desktop\" \"$D/\"; chmod +x \"$D/{PRODUCT}.desktop\"\n"
-        # Painted Wall lists only games added to it, and adds the same file again as a second entry.
-        f"if command -v paintedwall > /dev/null && ! paintedwall games list | grep -qF \"$I/{LAUNCHER}\"; then\n"
-        f"    paintedwall games add \"$HOME/.local/share/applications/{PRODUCT}.desktop\" --title \"{DISPLAY_NAME}\"\n"
+        # openSU lists only games added to it, and adds the same file again as a second entry. It lives in
+        # ~/.local/bin, which a non-interactive ssh shell has no PATH entry for. An entry of ours whose launcher is
+        # elsewhere (the install moved) is removed first; `games list` prints own:ID, title and launcher, tab-separated.
+        f"OSU=$(command -v opensu || echo \"$HOME/.local/bin/opensu\")\n"
+        "if [ -x \"$OSU\" ]; then\n"
+        f"    \"$OSU\" games list | awk -F'\\t' -v t=\"{DISPLAY_NAME}\" -v l=\"$I/{LAUNCHER}\" '$2 == t && $3 != l {{print $1}}'"
+        " | while read -r id; do \"$OSU\" games remove \"$id\"; done\n"
+        f"    \"$OSU\" games list | grep -qF \"$I/{LAUNCHER}\" ||"
+        f" \"$OSU\" games add \"$HOME/.local/share/applications/{PRODUCT}.desktop\" --title \"{DISPLAY_NAME}\"\n"
         "fi\n"
     )

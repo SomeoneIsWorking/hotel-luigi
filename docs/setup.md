@@ -20,11 +20,14 @@ plugin and MCP server for an agent session opened inside `upstream/`; never star
 | | Build tree | Install | Dump | Keys |
 |---|---|---|---|---|
 | Ally (`ssh ally`) | `~/agents/hotel-luigi/upstream` (built in `my-distrobox`) | `~/Games/hotel-luigi` | `~/ROM/Switch/Luigi’s Mansion 3 [...]/` | `~/.local/share/eden/keys/prod.keys` |
-| Fedora | `build/upstream` (`build --host local`, when the Ally is off) | `~/Games/hotel-luigi` | `$HOTEL_ROM_ROOT/Switch/Luigi’s Mansion 3 [...]/` (this machine's ROM drive) | same |
+| Fedora | `$HOTEL_GAMES_ROOT/hotel-luigi-build/upstream` (`build --host local`, when the Ally is off) | `$HOTEL_GAMES_ROOT/hotel-luigi` | `$HOTEL_ROM_ROOT/Switch/Luigi’s Mansion 3 [...]/` (this machine's ROM drive) | same |
 
 Builds run on the Ally; Fedora's install is copied from the Ally's build tree (same Fedora release and libraries).
-When the Ally is off, Fedora builds itself: `HOTEL_ROM_ROOT=<drive>/ROM ... build --host local`, then
-`install --host local --from local`. Fedora has no system lld (installing it needs the user's sudo), so Fedora's own
+Fedora's games live on its games drive, not in `/home` (the user's word, 2026-12-11): every local command runs
+with `HOTEL_ROM_ROOT=<drive>/ROM HOTEL_GAMES_ROOT=<drive>/Games`. Without `HOTEL_GAMES_ROOT` the install goes to
+`~/Games` and the build tree to `build/upstream` in this repo. The build tree sits beside the install so the
+install can hard-link to it. When the Ally is off, Fedora builds itself (`build --host local`, then
+`install --host local --from local`). Fedora has no system lld (installing it needs the user's sudo), so Fedora's own
 `lld` and `lld-libs` packages, matching the installed clang, are unpacked without root into `~/.local/opt/lld`
 (`dnf download lld-<ver> lld-libs-<ver>`, then `rpm2cpio <rpm> | cpio -idm` there); `build` puts them on PATH when present.
 Otherwise this machine never compiles the game. The install holds the runtime, launcher, `targets/` and `scripts/`, not build
@@ -45,8 +48,9 @@ The build passes `CPATH=/usr/include/ffmpeg`: Fedora keeps the FFmpeg headers th
 `<libavformat/avformat.h>`.
 
 Shortcuts start `build/hotel-luigi-game --play` (the launcher skipping its screens); `F1` in game opens the settings.
-On a machine with Painted Wall, `install` also adds the menu entry to its library (`paintedwall games add`, once: a
-re-run finds it listed, as Painted Wall would add the same file twice): Painted Wall lists only games added to it.
+On a machine with openSU (`~/.local/bin/opensu`), `install` also adds the menu entry to its library (`opensu games add`,
+once: a re-run finds it listed, as openSU would add the same file twice), and removes an entry of ours whose
+launcher moved: openSU lists only games added to it.
 
 ## Measurement
 
