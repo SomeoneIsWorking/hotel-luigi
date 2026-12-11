@@ -20,10 +20,14 @@ plugin and MCP server for an agent session opened inside `upstream/`; never star
 | | Build tree | Install | Dump | Keys |
 |---|---|---|---|---|
 | Ally (`ssh ally`) | `~/agents/hotel-luigi/upstream` (built in `my-distrobox`) | `~/Games/hotel-luigi` | `~/ROM/Switch/Luigi’s Mansion 3 [...]/` | `~/.local/share/eden/keys/prod.keys` |
-| Fedora | `build/upstream` (only on a fresh-clone `./run.sh` without an install) | `~/Games/hotel-luigi` | `$HOTEL_ROM_ROOT/Switch/Luigi’s Mansion 3 [...]/` (this machine's ROM drive) | same |
+| Fedora | `build/upstream` (`build --host local`, when the Ally is off) | `~/Games/hotel-luigi` | `$HOTEL_ROM_ROOT/Switch/Luigi’s Mansion 3 [...]/` (this machine's ROM drive) | same |
 
-Builds run on the Ally; Fedora's install is copied from the Ally's build tree (same Fedora release and libraries), so
-this machine never compiles the game. The install holds the runtime, launcher, `targets/` and `scripts/`, not build
+Builds run on the Ally; Fedora's install is copied from the Ally's build tree (same Fedora release and libraries).
+When the Ally is off, Fedora builds itself: `HOTEL_ROM_ROOT=<drive>/ROM ... build --host local`, then
+`install --host local --from local`. Fedora has no system lld (installing it needs the user's sudo), so Fedora's own
+`lld` and `lld-libs` packages, matching the installed clang, are unpacked without root into `~/.local/opt/lld`
+(`dnf download lld-<ver> lld-libs-<ver>`, then `rpm2cpio <rpm> | cpio -idm` there); `build` puts them on PATH when present.
+Otherwise this machine never compiles the game. The install holds the runtime, launcher, `targets/` and `scripts/`, not build
 intermediates; on the Ally it is hard-linked to the build tree. `config/`, `mods/` and saves (`build/userdata`) in an
 existing install are never overwritten.
 
