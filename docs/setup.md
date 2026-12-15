@@ -24,7 +24,7 @@ plugin and MCP server for an agent session opened inside `upstream/`; never star
 
 Builds run on the Ally; Fedora's install is copied from the Ally's build tree (same Fedora release and libraries).
 Fedora's games live on its games drive, not in `/home` (the user's word, 2026-12-11): every local command runs
-with `HOTEL_ROM_ROOT=<drive>/ROM HOTEL_GAMES_ROOT=<drive>/Games`. Without `HOTEL_GAMES_ROOT` the install goes to
+with `HOTEL_ROM_ROOT=<drive>/ROM HOTEL_GAMES_ROOT=<drive>/Games`, `<drive>` being that games drive. Without `HOTEL_GAMES_ROOT` the install goes to
 `~/Games` and the build tree to `build/upstream` in this repo. The build tree sits beside the install so the
 install can hard-link to it. When the Ally is off, Fedora builds itself (`build --host local`, then
 `install --host local --from local`). Fedora has no system lld (installing it needs the user's sudo), so Fedora's own
