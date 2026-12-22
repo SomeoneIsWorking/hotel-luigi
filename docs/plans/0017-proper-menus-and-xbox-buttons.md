@@ -43,6 +43,7 @@ What the port adds or changes. "Seen" is a frame of the running game; "code" is 
 | Never replaced | sticks (a bare ring, or a Switch-style L), SL / SR, HOME, the four-dot pictures | seen: sticks on the map; the rest code |
 | Settings > Controls | a picture of a Switch Pro Controller; "LB + R" with the R left as the Switch's; the right stick's press shown as "R"; a Switch pad in the gyro picture | seen |
 | Co-op dialog | pictures of Joy-Con halves | seen |
+| Choosing co-op, or Reconnect Controllers | the port's own green list ("Connect controllers", "L + R: join  A: done  B: back") in place of the Switch's pad screen, with Switch letters on any pad | code |
 | Game text | names Joy-Con and Nintendo Switch Pro Controllers | in the running game's text table |
 | Which button confirms on an Xbox pad | B, the right one ([0018](../issues/0018-xbox-pad-confirms-with-b.md)) | seen |
 | Pause menu's Guide | opens nothing ([0019](../issues/0019-guide-opens-nothing.md)) | seen |
@@ -62,7 +63,7 @@ beside its own; the green panel goes once everything in it has a place. A page h
 |---|---|
 | Picture | Fullscreen; Resolution (with Match display); Upscaling; Upscaling quality; Frame rate; Frame generation; HDR, only on an HDR display; Wide picture, only on a display wider than 16:9 |
 | Sound | Volume; Surround, only when the output has the speakers |
-| Controls | Button pictures; Confirm button; Invert camera left/right; Invert camera up/down; Stick dead zone; Mouse speed; Change buttons; Change keys |
+| Controls | Button pictures; Invert camera left/right; Invert camera up/down; Stick dead zone; Mouse speed; Change buttons; Change keys |
 | Game | Language; Show health and money |
 
 - Resolution, Upscaling, Upscaling quality, Frame rate and Frame generation are rows the user asked for or shaped (0006,
@@ -80,7 +81,12 @@ beside its own; the green panel goes once everything in it has a place. A page h
 ## Progress
 
 - 2026-12-22: audit from the code, then from a run of a copy of the install (`tools.hotel capture`).
-- Order: 0018 and the prompts, then the Settings page, then 0019.
+- 2026-12-22: the Xbox family replaces the whole picture with `port-assets` art instead of a letter on a Switch cap: text,
+  hint bars, button pictures, sticks, SL / SR, HOME, the four dots with one filled, and every controller picture. Seen: hint
+  bars, dialogs, the map bar, the prompt over the duck in Sewer C, Settings > Controls, the co-op dialog. Still to see:
+  tutorials, the ZL + ZR pictures, the button models.
+- 2026-12-22: the controller picture was rejected by the user and redrawn in the game's own style ([0020](../issues/0020-controller-picture-looked-bad.md)).
+- 0018 is intended: button positions stay the Switch's. Order: the prompts, then the Settings page, then 0019.
 
 ## Done when
 

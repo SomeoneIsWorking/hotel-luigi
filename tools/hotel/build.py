@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import subprocess
 
-from .hosts import BASE_NSP, UPDATE_NSP, UPSTREAM, Host
+from . import art
+from .hosts import BASE_NSP, REPO, UPDATE_NSP, UPSTREAM, Host
 
 JOBS = 6
 # Fedora installs the FFmpeg headers under /usr/include/ffmpeg; hlbuild looks for <libavformat/avformat.h>.
@@ -20,28 +21,47 @@ SYNC_EXCLUDES = [".git", "/build", "/targets", "/tools/hlbuild/target", "/runtim
 
 
 def sync(host: Host) -> None:
-    """Copy the pinned upstream source into the host's build tree, keeping its build outputs."""
+    """Copy the pinned upstream source and the button art into the host's build tree, keeping its build outputs."""
     host.run(f"mkdir -p {host.sh(host.work)}")
     argv = ["rsync", "-a", "--delete"]
     for e in SYNC_EXCLUDES:
         argv += ["--exclude", e]
     argv += [f"{UPSTREAM}/", host.rsync_target(host.work) + "/"]
     subprocess.run(argv, check=True)
+    drawn = REPO / "build" / "art"
+    art.write(drawn)
+    host.run(f"mkdir -p {host.sh(host.work + '/runtime/gen')}")
+    subprocess.run(["rsync", "-a", f"{drawn}/", host.rsync_target(host.work + "/runtime/gen") + "/"], check=True)
 
 
-def build(host: Host, from_step: str | None = None) -> None:
+def _env(host: Host) -> str:
+    """What hlbuild needs to find on Fedora, as the head of a shell script run in the build tree."""
+    return (
+        f"set -e; cd {host.sh(host.work)}; export CPATH={FFMPEG_INCLUDE} HLBUILD_GLSLANG_LIBS='{GLSLANG_LIBS}'\n"
+        f"if [ -x \"{USER_LLD}/bin/ld.lld\" ]; then export PATH=\"{USER_LLD}/bin:$PATH\""
+        f" LD_LIBRARY_PATH=\"{USER_LLD}/lib64${{LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}}\"; fi\n"
+    )
+
+
+def build(host: Host, from_step: str | None = None, jobs: int = JOBS) -> None:
     sync(host)
-    work = host.sh(host.work)
     dump = host.sh(f"{host.rom_dir}/{BASE_NSP}")
     update = host.sh(f"{host.rom_dir}/{UPDATE_NSP}")
     host.run(
-        f"set -e; cd {work}; export CPATH={FFMPEG_INCLUDE} HLBUILD_GLSLANG_LIBS='{GLSLANG_LIBS}'\n"
-        f"if [ -x \"{USER_LLD}/bin/ld.lld\" ]; then export PATH=\"{USER_LLD}/bin:$PATH\""
-        f" LD_LIBRARY_PATH=\"{USER_LLD}/lib64${{LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}}\"; fi\n"
-        f"cargo build -j{JOBS} --release --manifest-path tools/hlbuild/Cargo.toml\n"
-        f"tools/hlbuild/target/release/hlbuild setup --jobs {JOBS} --dump {dump} --update {update}"
+        _env(host) + f"cargo build -j{jobs} --release --manifest-path tools/hlbuild/Cargo.toml\n"
+        f"tools/hlbuild/target/release/hlbuild setup --jobs {jobs} --dump {dump} --update {update}"
         f" --keys {host.sh(host.keys)}{' --from ' + from_step if from_step else ''}\n"
         "cmake -S launcher -B build/launcher -G Ninja -DCMAKE_BUILD_TYPE=Release\n"
-        f"cmake --build build/launcher -j{JOBS}\n",
+        f"cmake --build build/launcher -j{jobs}\n",
+        in_box=True,
+    )
+
+
+def build_runtime(host: Host, jobs: int = JOBS) -> None:
+    """The runtime and the final link in a tree that is already built; the lifted game is not compiled again."""
+    sync(host)
+    host.run(
+        _env(host) + f"cargo build -j{jobs} --release --manifest-path tools/hlbuild/Cargo.toml\n"
+        f"nice taskset -c 0-{jobs - 1} tools/hlbuild/target/release/hlbuild link\n",
         in_box=True,
     )

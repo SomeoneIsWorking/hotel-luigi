@@ -22,6 +22,8 @@ def main(argv: list[str] | None = None) -> int:
     b = sub.add_parser("build", help="sync upstream to the host's build tree and build the game from the user's dump")
     b.add_argument("--host", choices=HOSTS, default="ally")
     b.add_argument("--from", dest="from_step", help="rerun hlbuild setup from this step (e.g. link after a build setting changed)")
+    b.add_argument("--runtime", action="store_true", help="only the port's own runtime, in a tree that is built already (seconds)")
+    b.add_argument("--jobs", type=int, default=build.JOBS, help="compile jobs at once")
     i = sub.add_parser("install", help="install a build into Games/hotel-luigi in the home folder with menu and Desktop shortcuts")
     i.add_argument("--host", choices=HOSTS, default="ally", help="where to install")
     i.add_argument("--from", dest="source", choices=HOSTS, default="ally", help="whose build tree to install")
@@ -50,7 +52,10 @@ def main(argv: list[str] | None = None) -> int:
     cs.add_parser("stop", help="end the run and remove the copy")
     a = p.parse_args(argv)
     if a.cmd == "build":
-        build.build(HOSTS[a.host], a.from_step)
+        if a.runtime:
+            build.build_runtime(HOSTS[a.host], a.jobs)
+        else:
+            build.build(HOSTS[a.host], a.from_step, a.jobs)
     elif a.cmd == "install":
         install.install(HOSTS[a.host], HOSTS[a.source])
     elif a.cmd == "import-save":

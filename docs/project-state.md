@@ -23,7 +23,7 @@ Current focus: S019 and S020, the plan [0017](plans/0017-proper-menus-and-xbox-b
 | S017 | Resolution row is the output; the preset shows its render height | verified | panel on this PC ([0015](plans/0015-output-resolution-then-upscaling.md)) | G003 |
 | S018 | Resolution can match the display | verified | 1800p window on this PC, fork `801860f`; a live resize not shown ([0016](plans/0016-resolution-match-display.md)) | G003 |
 | S019 | The port's options are part of the game's own menus | missing | a separate green panel on F1 or Start + Select ([0017](plans/0017-proper-menus-and-xbox-buttons.md)) | G003 |
-| S020 | Xbox buttons everywhere the game shows a button | partial | text and picture prompts are repainted, in the fork's own drawings; sticks and the four-dot pictures are not; confirm is B ([0017](plans/0017-proper-menus-and-xbox-buttons.md), [0018](issues/0018-xbox-pad-confirms-with-b.md)) | G003 |
+| S020 | Xbox buttons everywhere the game shows a button | partial | the shared `port-assets` buttons, seen in hint bars, dialogs, the map bar, a room prompt, the Controls page and the co-op dialog; tutorials, ZL + ZR pictures and button models not seen yet ([0017](plans/0017-proper-menus-and-xbox-buttons.md), [0020](issues/0020-controller-picture-looked-bad.md)) | G003 |
 
 ## Comparison baseline
 

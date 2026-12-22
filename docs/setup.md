@@ -38,11 +38,15 @@ existing install are never overwritten.
 
 ```sh
 uv run --frozen python -m tools.hotel build                        # build on the Ally
+uv run --frozen python -m tools.hotel build --host local --runtime  # only the runtime (seconds); --jobs N limits it
+uv run --frozen python -m tools.hotel capture --help                # a hidden copy of the install to look at
 uv run --frozen python -m tools.hotel install                      # Ally install + menu and Desktop shortcuts
 uv run --frozen python -m tools.hotel install --host local         # Fedora install from the Ally's build + shortcuts
 uv run --frozen python -m tools.hotel import-save [--host local]   # this machine's eden save into the install
 uv run --frozen python -m tools.hotel perf --name <run> [--scenario save] [frame_rate=60 ...]
 ```
+
+The build draws the button art from `port-assets` (beside this repo under `shared/`, or `PORT_ASSETS_DIR`) with ImageMagick.
 
 The build passes `CPATH=/usr/include/ffmpeg`: Fedora keeps the FFmpeg headers there and hlbuild looks for
 `<libavformat/avformat.h>`.
