@@ -67,6 +67,6 @@ What the lifted code and a running copy show about the game's 2D screens; the po
 - `0xa38a0` opens it (object at `0x19d0c00`, its two texts at +352 and +424), `0xa19c0` runs it each frame (state at +1112: 1 opening,
   4 closing, 0 closed), `0xa1df0` takes a press (4) with the plate's name; the Co-op plate's is at +1564.
 - Its answer opens the system's controller screen (`0x690ab0`, on a thread of its own). `coop_dialog.c` asks for the second
-  controller before that, so the port's own list has nothing to ask there.
+  controller before that, so the system's screen has nothing to ask there. With enough controllers it shows nothing anywhere.
 
 To look at it: `LM3_DEBUG=1` starts in the level list and `LM3_DEBUG_CMD` takes `level <n>` (once a run; a second one crashes).

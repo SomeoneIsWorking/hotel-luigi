@@ -66,9 +66,9 @@ place. No text names a file, a library or a key of an ini.
 | Upscaling | Upscaling; Quality; Frame Generation |
 | Sound | Volume |
 | Camera | Invert Left/Right; Invert Up/Down; Stick Dead Zone; with a mouse only Mouse Speed |
+| Controllers | Player 1; Player 2: which controller is whose, left and right hand the player another one |
 | Buttons, or Keys with a keyboard | a list of every action and its button or key, six rows at a time; last All Buttons or All Keys (reset) |
 | Game | Health and Money; Hints from E. Gadd, once given; Quit to Desktop |
-| to come | Connect Controllers |
 
 - Reset and Quit ask "Are You Sure?" in their own row; the second press within four seconds does it.
 
@@ -108,7 +108,10 @@ place. No text names a file, a library or a key of an ini.
   list's PC Settings row has a dark plate behind it in the look of blue plates. Still to see: the dead zone, which needs a real stick.
 - 2026-12-22: the game's co-op dialog asks for the second controller itself ("Connect a second controller to play Co-op."), and its
   Co-op plate does nothing until there is one. On the Ally: a second player joined while it was open, the text changed back and
-  co-op started. The port's own list is left at Reconnect Controllers with two or more pads and in the modes for more than two players.
+  co-op started.
+- 2026-12-23: a Controllers page says which controller is Player 1's and Player 2's and gives them another. The port's list "press
+  L + R", which came up whenever two pads were connected, is gone. The port's box "Connect controllers" is left where the game needs more
+  controllers than there are outside that dialog: one lost during co-op, and the modes for more than two players.
 - 0018 is intended: button positions stay the Switch's. Order: the prompts, then the Settings page, then 0019.
 
 ## Done when
