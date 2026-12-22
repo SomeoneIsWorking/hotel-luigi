@@ -86,6 +86,9 @@ beside its own; the green panel goes once everything in it has a place. A page h
   bars, dialogs, the map bar, the prompt over the duck in Sewer C, Settings > Controls, the co-op dialog. Still to see:
   tutorials, the ZL + ZR pictures, the button models.
 - 2026-12-22: the controller picture was rejected by the user and redrawn in the game's own style ([0020](../issues/0020-controller-picture-looked-bad.md)).
+  The lines of the Controls page end on the Xbox pad's own buttons.
+- 2026-12-22: the game's own screens can take the port's pages: their parts are found, filled and animated by a few functions
+  the port can call ([game-menus](../game-menus.md)). Not tried yet: opening one of its screens a second time with other rows.
 - 0018 is intended: button positions stay the Switch's. Order: the prompts, then the Settings page, then 0019.
 
 ## Done when
