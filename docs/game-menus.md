@@ -45,10 +45,12 @@ What the lifted code and a running copy show about the game's 2D screens; the po
 `games/lm3/runtime/port_pages.c` says what the pages hold; `settings_pages.c` shows them on the game's own Controls page.
 
 - **The list** (base `0x1629e0`, four classes) has a third entry, a value row that the game gives E. Gadd's hints once they are
-  given. It is always there now and opens the pages; the hints are a row of Sound.
+  given. It is always there now and opens the pages; the hints are a row of Game. The red look's
+  entry has its name twice, one text over the other (plate +640 and +712).
 - **The page** (singleton at `0x19d0c30`): `0xa4a20` enters, `0xa4be0` runs, `0xa4ef0` moves, `0xa5480` refreshes, `0xa49d0`
   closes. While the port's rows are on it, the port answers for them; the enter runs the game's refresh once first, which
   finds which pad's scene is on the page.
+- A press on a row reaches the page as event 4 (`0xa5160`); the port's press runs after the game's.
 - LB and RB turn the pages with the tabs the game uses for Luigi and Gooigi. The pad's picture is beside the tabs, its lines
   beside the title, the rows' rules after the first row.
 - Three rows a page: options are grouped by topic, and one a player would not touch has no row.

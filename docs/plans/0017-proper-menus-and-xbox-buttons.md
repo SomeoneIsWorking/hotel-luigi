@@ -64,9 +64,13 @@ place. No text names a file, a library or a key of an ini.
 |---|---|
 | Display | Full Screen; Resolution (with Match Display); Frame Rate |
 | Upscaling | Upscaling; Quality; Frame Generation |
-| Sound | Volume; Health and Money; Hints from E. Gadd, once given |
+| Sound | Volume |
 | Camera | Invert Left/Right; Invert Up/Down; Stick Dead Zone; with a mouse only Mouse Speed |
-| to come | Change buttons; Change keys; Quit; Connect Controllers |
+| Buttons, or Keys with a keyboard | Action; its Button or Key; All Buttons or All Keys (reset) |
+| Game | Health and Money; Hints from E. Gadd, once given; Quit to Desktop |
+| to come | Connect Controllers |
+
+- Reset and Quit ask "Are You Sure?" in their own row; the second press within four seconds does it.
 
 - Resolution, Upscaling, Upscaling quality, Frame rate and Frame generation are rows the user asked for or shaped (0006,
   0013, 0014, 0015, 0016) and keep that behaviour: only what the GPU runs is offered. Quality is said in words, without a height.
@@ -95,7 +99,11 @@ place. No text names a file, a library or a key of an ini.
   A page has three rows; longer pages need copies of a row, which the drawing code allows and which is the next thing to try.
 - 2026-12-22: the four pages work in the running game (blue look): values change and are kept in the ini files, and the game's
   Controls and Brightness pages are unchanged after them. Names and quality words follow the coordinator's review.
-  Still to see: the pages in the red look, the hints row, and each row's effect on picture, sound and stick.
+- 2026-12-22: Buttons/Keys and Game pages. On the Ally (hidden copy), both looks: every page, a button taken and
+  kept in the ini, a key taken, the hints switch, Controls unchanged afterwards. What the rows do there: resolution 1.0 -> 1.2 made 41
+  images again; 144 fps gave 67-90 instead of 60; volume 100% -> Muted took the peak from about 8000 to 0. In the red look
+  the third entry's old name showed behind the new one (a second text over the first): fixed.
+  Still to see: Quit to Desktop closing the game, the reset of the keys, and the dead zone, which needs a real stick.
 - 0018 is intended: button positions stay the Switch's. Order: the prompts, then the Settings page, then 0019.
 
 ## Done when
