@@ -6,7 +6,7 @@ import argparse
 import re
 from pathlib import Path
 
-from . import build, capture, install, perf, saves
+from . import art, build, capture, install, perf, saves
 from .hosts import HOSTS
 
 
@@ -43,6 +43,7 @@ def main(argv: list[str] | None = None) -> int:
     cb.add_argument("--prompts", choices=("xbox", "playstation", "switch", "keyboard", "auto"), default="xbox")
     cb.add_argument("--layout", choices=("auto", "positional", "labels"), default="auto")
     cb.add_argument("--new-game", action="store_true", help="start without the save")
+    cb.add_argument("--owner", type=int, default=1, help="a process id: the run ends when that process does")
     cb.add_argument("--runtime", type=Path, help="a build folder whose runtime and game library replace the install's")
     cb.add_argument("settings", nargs="*", help="graphics.ini key=value pairs or VAR=value")
     cp = cs.add_parser("press", help="press keys in the running copy (upstream's HL_SCRIPT key names: Z = A, X = B, ! = Plus, udlr = stick)")
@@ -50,19 +51,22 @@ def main(argv: list[str] | None = None) -> int:
     cf = cs.add_parser("frame", help="save the newest frame as scratch/capture/<name>.png")
     cf.add_argument("name", type=run_name)
     cs.add_parser("stop", help="end the run and remove the copy")
+    sub.add_parser("art", help="draw the Xbox button art of port-assets into the fork (games/lm3/runtime/art); commit it there")
     a = p.parse_args(argv)
     if a.cmd == "build":
         if a.runtime:
             build.build_runtime(HOSTS[a.host], a.jobs)
         else:
             build.build(HOSTS[a.host], a.from_step, a.jobs)
+    elif a.cmd == "art":
+        art.write()
     elif a.cmd == "install":
         install.install(HOSTS[a.host], HOSTS[a.source])
     elif a.cmd == "import-save":
         saves.import_save(HOSTS[a.host])
     elif a.cmd == "capture":
         if a.action == "start":
-            capture.start(a.seconds, a.prompts, a.layout, a.new_game, a.settings, a.runtime)
+            capture.start(a.seconds, a.prompts, a.layout, a.new_game, a.settings, a.runtime, a.owner)
         elif a.action == "press":
             capture.press(a.steps)
         elif a.action == "frame":

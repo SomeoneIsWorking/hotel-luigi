@@ -14,8 +14,8 @@ Decided by the user on 2026-12-22 (relayed by the Fedora coordinator): improveme
 
 - Upstream's contribution rules are read first.
 - Each pull request is one self-contained fix or feature other players would want, on upstream's current main, with captures
-  from the running game. Candidate for the first: Xbox button pictures as an option. Its art is
-  generated outside the fork today, so the pull request has to bring it.
+  from the running game. Candidate for the first: Xbox button pictures as an option.
+  Its art is in the fork (`games/lm3/runtime/art/`).
 - The text is the user's ("I", "my fork") and follows the workspace rules for pull requests.
 - One at a time: the first is sent and its link reported; no further one goes out until upstream has answered it.
 

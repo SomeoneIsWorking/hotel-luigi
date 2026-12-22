@@ -18,8 +18,8 @@ are checked in the running game and the green panel is gone.
 - **Licence:** the runtime is GPL-3.0, so the released build and all its source are offered under GPL-3.0 terms, and each
   release names the exact source revision. That source includes whatever this repo or `port-assets` puts into the build.
   This repo is marked MIT: how the two are combined is checked and stated correctly before the release. Known so far:
-  `tools/hotel/art.py` here (MIT) makes `gen/xbox_art` from `port-assets` (MIT), and the fork only builds it in when it is there. A
-  build from the fork alone has no Xbox art, so the art or its generator has to be part of the released source.
+  the Xbox button art of `port-assets` (MIT), drawn by `tools/hotel/art.py` here (MIT). The fork carries it since 2026-12-22
+  (`games/lm3/runtime/art/`, in its `NOTICE.md`), so it builds alone; before that it did not.
 - **Credit:** Zexyen and every project in the fork's `NOTICE.md`; the release says what this version adds.
 - **RecompLauncher:** the fork's `recomplauncher.json` is the start; its `repo` and name become the fork's. The launcher's rules
   are in the `port-release` skill. The coordinator submits it on the website once the release exists.

@@ -4,8 +4,7 @@ from __future__ import annotations
 
 import subprocess
 
-from . import art
-from .hosts import BASE_NSP, REPO, UPDATE_NSP, UPSTREAM, Host
+from .hosts import BASE_NSP, UPDATE_NSP, UPSTREAM, Host
 
 JOBS = 6
 # Fedora installs the FFmpeg headers under /usr/include/ffmpeg; hlbuild looks for <libavformat/avformat.h>.
@@ -21,17 +20,13 @@ SYNC_EXCLUDES = [".git", "/build", "/targets", "/tools/hlbuild/target", "/runtim
 
 
 def sync(host: Host) -> None:
-    """Copy the pinned upstream source and the button art into the host's build tree, keeping its build outputs."""
+    """Copy the pinned upstream source into the host's build tree, keeping its build outputs."""
     host.run(f"mkdir -p {host.sh(host.work)}")
     argv = ["rsync", "-a", "--delete"]
     for e in SYNC_EXCLUDES:
         argv += ["--exclude", e]
     argv += [f"{UPSTREAM}/", host.rsync_target(host.work) + "/"]
     subprocess.run(argv, check=True)
-    drawn = REPO / "build" / "art"
-    art.write(drawn)
-    host.run(f"mkdir -p {host.sh(host.work + '/runtime/gen')}")
-    subprocess.run(["rsync", "-a", f"{drawn}/", host.rsync_target(host.work + "/runtime/gen") + "/"], check=True)
 
 
 def _env(host: Host) -> str:

@@ -48,7 +48,8 @@ uv run --frozen python -m tools.hotel import-save [--host local]   # this machin
 uv run --frozen python -m tools.hotel perf --name <run> [--scenario save] [frame_rate=60 ...]
 ```
 
-The build draws the button art from `port-assets` (beside this repo under `shared/`, or `PORT_ASSETS_DIR`) with ImageMagick.
+The fork carries the Xbox button art (`games/lm3/runtime/art/`), so it builds without this repo. `tools.hotel art` draws it again
+from `port-assets` (beside this repo under `shared/`, or `PORT_ASSETS_DIR`) with ImageMagick, after a change there.
 
 The build passes `CPATH=/usr/include/ffmpeg`: Fedora keeps the FFmpeg headers there and hlbuild looks for
 `<libavformat/avformat.h>`.

@@ -25,6 +25,13 @@ SLOTS = 1024
 STEP = struct.Struct("<dd12si")  # nnhid.c g_script: at, len, keys, said
 NEVER = 900000.0
 KEEP = 4  # raw frames kept while the game runs
+# $1 the run's folder, $2 the owner's process: when the owner is gone, the game ends and the copy with it. The game stays in
+# this shell's process group, which `stop` kills.
+GUARD = """root=$1 owner=$2; shift 2
+"$@" & game=$!
+while [ -d "/proc/$owner" ] && kill -0 "$game" 2>/dev/null; do sleep 1; done
+[ -d "/proc/$owner" ] || { pkill -KILL -P "$game"; kill -KILL "$game" 2>/dev/null; wait; rm -rf "$root"; }
+"""
 
 
 def _root() -> Path:
@@ -57,7 +64,8 @@ def _copy(install: Path, root: Path, new_game: bool, runtime: Path | None) -> No
         shutil.copy2(runtime / f, root / "build" / f)
 
 
-def start(seconds: int, prompts: str, layout: str, new_game: bool, settings: list[str], runtime: Path | None) -> None:
+def start(seconds: int, prompts: str, layout: str, new_game: bool, settings: list[str], runtime: Path | None,
+          owner: int) -> None:
     if STATE.exists() and Path(f"/proc/{json.loads(STATE.read_text())['pid']}").exists():
         raise SystemExit("capture: a run is up already; stop it first")
     install = Path(LOCAL.install if LOCAL.install.startswith("/") else Path.home() / LOCAL.install)
@@ -79,7 +87,7 @@ def start(seconds: int, prompts: str, layout: str, new_game: bool, settings: lis
     } | env
     with (OUT / "run.log").open("w") as log:
         game = subprocess.Popen(
-            ["timeout", "-s", "KILL", str(seconds + 60), root / "build" / "hotel-luigi-runtime",
+            ["bash", "-c", GUARD, "guard", root, str(owner), "timeout", "--foreground", "-s", "KILL", str(seconds + 60), root / "build" / "hotel-luigi-runtime",
              install / "targets" / "exefs" / "main.elf", str(seconds)],
             cwd=root / "build" / "run", env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
     STATE.write_text(json.dumps({"pid": game.pid, "next": 0}))
