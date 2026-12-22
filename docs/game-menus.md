@@ -25,11 +25,33 @@ What the lifted code and a running copy show about the game's 2D screens; the po
   fill row n (`0xa9510`, table offset 256 from the class's first function), and the ones after it for its values, sounds and closing. A page of the port
   is another set of these functions; the table of one is at `0x710169bb78`.
 - **A page holds three rows**, found by name and number; the file has no fourth.
-- **More rows are copies of a row.** `0x7fb450` works out the places of a tree of parts, and `0x95a4f0` then draws a plain list of
-  drawable parts (scene + 16), each with its own matrix and colour. A copy of a row's parts in that list draws like the row
-  itself. A copy needs its own text parts, as a text's letters are kept per part. Read in the code, not tried yet.
 - **A row can say anything.** A text part's data has the UTF-16 string at +88, the hash of a table text at +156 and the kind at +160
   (1 = that string, 3 = a string object several parts share). Tried in the running game: "R Stick Aim", three parts, was
   pointed at "Upscaling", and the page showed it in the game's own letters and glow when opened again.
+
+## Parts while a page is open
+
+- A part (24 bytes) has its kind in the low four bits of +0 (2 picture, 4 text, 5 group, 7 nested scene) and 0x40 for
+  visible, the first child at +2 and the next sibling at +3 (times 24), its node at +8 and its current key at +16.
+- After a change the node's +24 takes 1 (place) or 0x20 (shown or hidden), and +28 of it and every parent takes 0x80. Without
+  that the change waits for the next opening.
+- **Keys belong to the scene and outlive the page.** What the port changes is put back when its page closes, or the game's own
+  page opens with it. A part has a key for chosen and one for not, each with its own text.
+- Texts of kind 3 are readers of a string object (first reader at +16 of it, the next at +96 of the key). A part links
+  itself when its scene loads; a part without a node must not be linked, or the next change of the string crashes.
+
+## The port's pages: PC Settings
+
+`games/lm3/runtime/port_pages.c` says what the pages hold; `settings_pages.c` shows them on the game's own Controls page.
+
+- **The list** (base `0x1629e0`, four classes) has a third entry, a value row that the game gives E. Gadd's hints once they are
+  given. It is always there now and opens the pages; the hints are a row of Sound.
+- **The page** (singleton at `0x19d0c30`): `0xa4a20` enters, `0xa4be0` runs, `0xa4ef0` moves, `0xa5480` refreshes, `0xa49d0`
+  closes. While the port's rows are on it, the port answers for them; the enter runs the game's refresh once first, which
+  finds which pad's scene is on the page.
+- LB and RB turn the pages with the tabs the game uses for Luigi and Gooigi. The pad's picture is beside the tabs, its lines
+  beside the title, the rows' rules after the first row.
+- Three rows a page: options are grouped by topic, and one a player would not touch has no row.
+- Values are those of the PC menu (`runtime/pcmenu_rows.h`), so both write the same file.
 
 To look at it: `LM3_DEBUG=1` starts in the level list and `LM3_DEBUG_CMD` takes `level <n>` (once a run; a second one crashes).

@@ -56,20 +56,22 @@ plates, value rows (Hints from E. Gadd), a slider (brightness) and an "Apply cha
 
 ## Menu design (draft; judged on frames of the running game)
 
-The way in is the game's own Settings page (pause menu, Guide/Settings > Settings), which gains the four pages below
-beside its own; the green panel goes once everything in it has a place. A page holds only its rows. No row scrolls and no text names a file, a library or a key of an ini.
+The way in is the game's own Settings page (pause menu, Guide/Settings > Settings): its third entry, PC Settings, opens the
+game's three-row pages with the port's rows, LB and RB between them. The green panel goes once everything in it has a
+place. No text names a file, a library or a key of an ini.
 
 | Page | Rows |
 |---|---|
-| Picture | Fullscreen; Resolution (with Match display); Upscaling; Upscaling quality; Frame rate; Frame generation; HDR, only on an HDR display; Wide picture, only on a display wider than 16:9 |
-| Sound | Volume; Surround, only when the output has the speakers |
-| Controls | Button pictures; Invert camera left/right; Invert camera up/down; Stick dead zone; Mouse speed; Change buttons; Change keys |
-| Game | Language; Show health and money |
+| Display | Full Screen; Resolution (with Match Display); Frame Rate |
+| Upscaling | Upscaling; Quality; Frame Generation |
+| Sound | Volume; Health and Money; Hints from E. Gadd, once given |
+| Camera | Invert Left/Right; Invert Up/Down; Stick Dead Zone; with a mouse only Mouse Speed |
+| to come | Change buttons; Change keys; Quit; Connect Controllers |
 
 - Resolution, Upscaling, Upscaling quality, Frame rate and Frame generation are rows the user asked for or shaped (0006,
-  0013, 0014, 0015, 0016) and keep that behaviour: only what the GPU runs is offered, and the quality shows its height.
-  Upscaling quality and Frame generation show only while Upscaling is on.
-- Decided by the port instead of a row: window size (dragged), vertical sync, console mode (docked), shadow resolution,
+  0013, 0014, 0015, 0016) and keep that behaviour: only what the GPU runs is offered. Quality is said in words, without a height.
+  Quality and Frame generation show only while Upscaling is on.
+- Decided by the port instead of a row: HDR (on with an HDR display), wide picture, surround, language (the system's), button pictures, window size (dragged), vertical sync, console mode (docked), shadow resolution,
   debanding (on), sharpness, picture fit (keeps its shape), frame generation's type and HUD handling, HDR format, white,
   peak and gamma, ray tracing (off) and the performance overlay. Their `graphics.ini` keys stay and are obeyed.
 - On this PC no setting differs from the shipped default (checked 2026-12-22), so no row stays on that ground. The
@@ -91,6 +93,9 @@ beside its own; the green panel goes once everything in it has a place. A page h
 - 2026-12-22: the game's own screens can take the port's pages: their parts are found, filled and animated by a few functions
   the port can call ([game-menus](../game-menus.md)). A row of its Settings page showed the port's own text in the running game.
   A page has three rows; longer pages need copies of a row, which the drawing code allows and which is the next thing to try.
+- 2026-12-22: the four pages work in the running game (blue look): values change and are kept in the ini files, and the game's
+  Controls and Brightness pages are unchanged after them. Names and quality words follow the coordinator's review.
+  Still to see: the pages in the red look, the hints row, and each row's effect on picture, sound and stick.
 - 0018 is intended: button positions stay the Switch's. Order: the prompts, then the Settings page, then 0019.
 
 ## Done when
