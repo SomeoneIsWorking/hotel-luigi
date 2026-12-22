@@ -14,5 +14,5 @@ updated: 2026-12-22
 `layout = auto` in `controllers.ini` maps by position for every pad but a GameCube one (`runtime/nnpad_sdl.c`:
 `eff_layout`), so the game's A is the right button, Xbox B. The prompts follow that mapping correctly.
 
-Read in the code; not yet seen in the running game. Swapping it also moves the gameplay buttons, since the game uses one
-mapping for both, so the choice is shown to the user with frames ([0017](../plans/0017-proper-menus-and-xbox-buttons.md)).
+Seen 2026-12-22: the title says "Press B to Start" and hint bars "A Back, B Select". Decided the same day: on an Xbox pad
+A confirms and B goes back. The game uses one mapping for menus and play, so what moves in play is checked first ([0017](../plans/0017-proper-menus-and-xbox-buttons.md)).

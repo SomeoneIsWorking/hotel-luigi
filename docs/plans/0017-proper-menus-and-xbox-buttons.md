@@ -38,19 +38,25 @@ What the port adds or changes. "Seen" is a frame of the running game; "code" is 
 | Its sound | the game is held while it is open, so its sound stops and the panel makes none | code |
 | First start | a "Preparing shaders" screen in the same green | code |
 | Performance overlay, debug level list | drawn by the runtime; off unless switched on | code |
-| Buttons in text (title, hint bar, dialog) | white one-colour shapes drawn by `prompt_art.h`, not `port-assets`; the keyboard set seen, the Xbox set not yet | seen / code |
+| Buttons in text (title, hint bar, dialog) | plain white letters and shapes drawn by `prompt_art.h`, not `port-assets` | seen |
 | Buttons as pictures (over objects, button models, dialog buttons) | the letter is repainted on the game's own cap | code |
-| Never replaced | sticks, SL / SR, HOME, the four-dot pictures | code |
-| Which button confirms on an Xbox pad | B, the right one ([0018](../issues/0018-xbox-pad-confirms-with-b.md)) | code |
-| Pause menu's Guide | opens nothing ([0019](../issues/0019-guide-opens-nothing.md)) | code |
+| Never replaced | sticks (a bare ring, or a Switch-style L), SL / SR, HOME, the four-dot pictures | seen: sticks on the map; the rest code |
+| Settings > Controls | a picture of a Switch Pro Controller; "LB + R" with the R left as the Switch's; the right stick's press shown as "R"; a Switch pad in the gyro picture | seen |
+| Co-op dialog | pictures of Joy-Con halves | seen |
+| Game text | names Joy-Con and Nintendo Switch Pro Controllers | in the running game's text table |
+| Which button confirms on an Xbox pad | B, the right one ([0018](../issues/0018-xbox-pad-confirms-with-b.md)) | seen |
+| Pause menu's Guide | opens nothing ([0019](../issues/0019-guide-opens-nothing.md)) | seen |
 
-The game's own style, from its frames: grey bevelled plates with a thin double line, the chosen one blue with a white
-arrow at its left, the picture behind blurred, white hint text on a dark bar at the bottom.
+Not seen yet: prompts over objects in rooms, tutorials, Reconnect Controllers, the "Preparing shaders" screen.
+
+The game has two styles. The title and file select use grey bevelled plates with a thin double line, the chosen one blue
+with a white arrow. The pause menu is the red Virtual Boo screen; its Guide/Settings > Settings already has sub-page
+plates, value rows (Hints from E. Gadd), a slider (brightness) and an "Apply changes?" dialog.
 
 ## Menu design (draft; judged on frames of the running game)
 
-The way in is an entry in the game's own menus, title and pause, beside its Options. It opens a list of four pages plus
-Quit; a page holds only its rows. No row scrolls and no text names a file, a library or a key of an ini.
+The way in is the game's own Settings page (pause menu, Guide/Settings > Settings), which gains the four pages below
+beside its own; the green panel goes once everything in it has a place. A page holds only its rows. No row scrolls and no text names a file, a library or a key of an ini.
 
 | Page | Rows |
 |---|---|
@@ -67,15 +73,14 @@ Quit; a page holds only its rows. No row scrolls and no text names a file, a lib
   peak and gamma, ray tracing (off) and the performance overlay. Their `graphics.ini` keys stay and are obeyed.
 - On this PC no setting differs from the shipped default (checked 2026-12-22), so no row stays on that ground. The
   Ally's settings are to be checked before the rows go.
-- Look: the game's grey plates, blue for the chosen one with its white arrow, the blurred picture behind, its fonts, its
-  hint bar with the buttons, its sounds and its slide and fade. The game's own drawing and sounds are used where they
-  can be called; how its options screen is built is the next thing to find out.
+- Look: built from the Settings page's own pieces (plates, value rows, slider, dialog, hint bar, sounds, motion) through
+  the game's code. If that code cannot be extended within reason, the reason goes to the user before any lookalike.
 - Buttons: the `gamepad-xbox360` set of `port-assets`, sticks included, in text, hint bars and pictures.
 
 ## Progress
 
-- 2026-12-22: audit from the code and earlier runs. Frames of the pause menu, the options, dialog and the Xbox set are
-  still to be taken.
+- 2026-12-22: audit from the code, then from a run of a copy of the install (`tools.hotel capture`).
+- Order: 0018 and the prompts, then the Settings page, then 0019.
 
 ## Done when
 

@@ -14,4 +14,5 @@ updated: 2026-12-22
 The guide is a web document the Switch shows in its offline browser. The fork answers that call as "window closed" at once
 (`games/lm3/runtime/lm3_imports.c`: `web_ShowOfflineHtmlPage`), so the menu entry is dead.
 
-Read in the code; not yet seen in the running game.
+Seen 2026-12-22: the entry spins briefly and the menu comes back; the log names the guide's page in the game's own files
+(`html/EUen/index.html`).

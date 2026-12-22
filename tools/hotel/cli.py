@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import argparse
 import re
+from pathlib import Path
 
-from . import build, install, perf, saves
+from . import build, capture, install, perf, saves
 from .hosts import HOSTS
 
 
@@ -33,6 +34,20 @@ def main(argv: list[str] | None = None) -> int:
     m.add_argument("--name", required=True, type=run_name, help="run name (a folder under build/playtest/ on the host)")
     m.add_argument("--seconds", type=int, default=300)
     m.add_argument("settings", nargs="*", help="graphics.ini key=value pairs or VAR=value, as upstream playtest.sh")
+    c = sub.add_parser("capture", help="play a hidden, silent copy of this machine's install by hand and save its frames")
+    cs = c.add_subparsers(dest="action", required=True)
+    cb = cs.add_parser("start", help="copy the install and start it (a minute to the title)")
+    cb.add_argument("--seconds", type=int, default=900, help="the longest it may run")
+    cb.add_argument("--prompts", choices=("xbox", "playstation", "switch", "keyboard", "auto"), default="xbox")
+    cb.add_argument("--layout", choices=("auto", "positional", "labels"), default="auto")
+    cb.add_argument("--new-game", action="store_true", help="start without the save")
+    cb.add_argument("--runtime", type=Path, help="a build folder whose runtime and game library replace the install's")
+    cb.add_argument("settings", nargs="*", help="graphics.ini key=value pairs or VAR=value")
+    cp = cs.add_parser("press", help="press keys in the running copy (upstream's HL_SCRIPT key names: Z = A, X = B, ! = Plus, udlr = stick)")
+    cp.add_argument("steps", nargs="+", help="'<keys>', '<keys>+<held seconds>' or '.<seconds to wait>'")
+    cf = cs.add_parser("frame", help="save the newest frame as scratch/capture/<name>.png")
+    cf.add_argument("name", type=run_name)
+    cs.add_parser("stop", help="end the run and remove the copy")
     a = p.parse_args(argv)
     if a.cmd == "build":
         build.build(HOSTS[a.host], a.from_step)
@@ -40,6 +55,15 @@ def main(argv: list[str] | None = None) -> int:
         install.install(HOSTS[a.host], HOSTS[a.source])
     elif a.cmd == "import-save":
         saves.import_save(HOSTS[a.host])
+    elif a.cmd == "capture":
+        if a.action == "start":
+            capture.start(a.seconds, a.prompts, a.layout, a.new_game, a.settings, a.runtime)
+        elif a.action == "press":
+            capture.press(a.steps)
+        elif a.action == "frame":
+            capture.frame(a.name)
+        else:
+            capture.stop()
     else:
         perf.run(HOSTS[a.host], a.name, a.seconds, a.settings, a.scenario)
     return 0
