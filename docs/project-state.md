@@ -1,6 +1,6 @@
 # Project state
 
-Current focus: S012 — waiting on the user's own play test on this PC (on 2026-12-08 the user said they will play test it later).
+Current focus: S019 and S020, the plan [0017](plans/0017-proper-menus-and-xbox-buttons.md) (ahead of S012, which waits on the user's own play test on this PC).
 
 | ID | Capability | State | Evidence / dependency | Goals |
 |----|------------|-------|-----------------------|-------|
@@ -22,6 +22,8 @@ Current focus: S012 — waiting on the user's own play test on this PC (on 2026-
 | S016 | Upscaler provider and preset are separate settings | verified | panel rows on this PC, FSR 3.1 at the chosen preset, fork `4e4e3ca` ([0014](plans/0014-upscaler-provider-and-preset.md)) | G003 |
 | S017 | Resolution row is the output; the preset shows its render height | verified | panel on this PC ([0015](plans/0015-output-resolution-then-upscaling.md)) | G003 |
 | S018 | Resolution can match the display | verified | 1800p window on this PC, fork `801860f`; a live resize not shown ([0016](plans/0016-resolution-match-display.md)) | G003 |
+| S019 | The port's options are part of the game's own menus | missing | a separate green panel on F1 or Start + Select ([0017](plans/0017-proper-menus-and-xbox-buttons.md)) | G003 |
+| S020 | Xbox buttons everywhere the game shows a button | partial | text and picture prompts are repainted, in the fork's own drawings; sticks and the four-dot pictures are not; confirm is B ([0017](plans/0017-proper-menus-and-xbox-buttons.md), [0018](issues/0018-xbox-pad-confirms-with-b.md)) | G003 |
 
 ## Comparison baseline
 
