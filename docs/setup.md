@@ -27,7 +27,8 @@ Fedora's games live on its games drive, not in `/home` (the user's word, 2026-12
 with `HOTEL_ROM_ROOT=<drive>/ROM HOTEL_GAMES_ROOT=<drive>/Games`, `<drive>` being that games drive. Without `HOTEL_GAMES_ROOT` the install goes to
 `~/Games` and the build tree to `build/upstream` in this repo. The build tree sits beside the install so the
 install can hard-link to it. When the Ally is off, Fedora builds itself (`build --host local`, then
-`install --host local --from local`). Fedora has no system lld (installing it needs the user's sudo), so Fedora's own
+`install --host local --from local`). The other way, `install --host ally --from local` puts Fedora's build on the
+Ally without a compile there (both run the same Fedora release). Every update covers both machines. Fedora has no system lld (installing it needs the user's sudo), so Fedora's own
 `lld` and `lld-libs` packages, matching the installed clang, are unpacked without root into `~/.local/opt/lld`
 (`dnf download lld-<ver> lld-libs-<ver>`, then `rpm2cpio <rpm> | cpio -idm` there); `build` puts them on PATH when present.
 Otherwise this machine never compiles the game. The install holds the runtime, launcher, `targets/` and `scripts/`, not build
@@ -42,6 +43,7 @@ uv run --frozen python -m tools.hotel build --host local --runtime  # only the r
 uv run --frozen python -m tools.hotel capture --help                # a hidden copy of the install to look at
 uv run --frozen python -m tools.hotel install                      # Ally install + menu and Desktop shortcuts
 uv run --frozen python -m tools.hotel install --host local         # Fedora install from the Ally's build + shortcuts
+uv run --frozen python -m tools.hotel install --host ally --from local  # Ally install from this machine's build
 uv run --frozen python -m tools.hotel import-save [--host local]   # this machine's eden save into the install
 uv run --frozen python -m tools.hotel perf --name <run> [--scenario save] [frame_rate=60 ...]
 ```

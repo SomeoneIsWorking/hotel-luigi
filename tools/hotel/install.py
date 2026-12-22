@@ -26,10 +26,11 @@ def _copy(host: Host, source: Host, src: str, dst: str, excludes: list[str], lin
     if source is host:
         link_opt = f" --link-dest={host.sh(src)}" if link else ""
         host.run(f"rsync {' '.join(shlex.quote(o) for o in opts)}{link_opt} {host.sh(src)} {host.sh(dst)}")
-    elif source.ssh and host.ssh is None:
-        subprocess.run(["rsync", *opts, source.rsync_target(src), host.rsync_target(dst)], check=True)
+    elif source.ssh is None or host.ssh is None:
+        # by content: the two build trees hold the same 7 GB of game files with other dates
+        subprocess.run(["rsync", "--checksum", *opts, source.rsync_target(src), host.rsync_target(dst)], check=True)
     else:
-        raise SystemExit("install: copy from the build host to this machine, or on the build host itself")
+        raise SystemExit("install: one of the two machines has to be this one")
 
 
 def install(host: Host, source: Host) -> None:
