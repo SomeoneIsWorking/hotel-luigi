@@ -83,12 +83,14 @@ beside its own; the green panel goes once everything in it has a place. A page h
 - 2026-12-22: audit from the code, then from a run of a copy of the install (`tools.hotel capture`).
 - 2026-12-22: the Xbox family replaces the whole picture with `port-assets` art instead of a letter on a Switch cap: text,
   hint bars, button pictures, sticks, SL / SR, HOME, the four dots with one filled, and every controller picture. Seen: hint
-  bars, dialogs, the map bar, the prompt over the duck in Sewer C, Settings > Controls, the co-op dialog. Still to see:
-  tutorials, the ZL + ZR pictures, the button models.
+  bars, dialogs, the map bar, the prompt over the duck in Sewer C, Settings > Controls, the co-op dialog. LT + RT and
+  the round button model over things to use are seen too. Still to see: tutorials, the ring while pulling a ghost, the map's stick with
+  its light cap.
 - 2026-12-22: the controller picture was rejected by the user and redrawn in the game's own style ([0020](../issues/0020-controller-picture-looked-bad.md)).
   The lines of the Controls page end on the Xbox pad's own buttons.
 - 2026-12-22: the game's own screens can take the port's pages: their parts are found, filled and animated by a few functions
-  the port can call ([game-menus](../game-menus.md)). Not tried yet: opening one of its screens a second time with other rows.
+  the port can call ([game-menus](../game-menus.md)). A row of its Settings page showed the port's own text in the running game.
+  A page has three rows; longer pages need copies of a row, which the drawing code allows and which is the next thing to try.
 - 0018 is intended: button positions stay the Switch's. Order: the prompts, then the Settings page, then 0019.
 
 ## Done when
