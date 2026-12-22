@@ -105,8 +105,10 @@ place. No text names a file, a library or a key of an ini.
   the third entry's old name showed behind the new one (a second text over the first): fixed.
 - 2026-12-22: Buttons and Keys are lists of six rows. On the Ally, both looks: the list scrolls and goes round, a key and a button
   change and their reset puts the file back as it was, Quit to Desktop closes the game, Controls is unchanged afterwards. The
-  list's PC Settings row has a dark plate behind it in the look of blue plates. Co-op with two controllers starts with nothing extra; with one,
-  the port's own box "Connect controllers" still shows over the pause menu. Still to see: the dead zone, which needs a real stick.
+  list's PC Settings row has a dark plate behind it in the look of blue plates. Still to see: the dead zone, which needs a real stick.
+- 2026-12-22: the game's co-op dialog asks for the second controller itself ("Connect a second controller to play Co-op."), and its
+  Co-op plate does nothing until there is one. On the Ally: a second player joined while it was open, the text changed back and
+  co-op started. The port's own list is left at Reconnect Controllers with two or more pads and in the modes for more than two players.
 - 0018 is intended: button positions stay the Switch's. Order: the prompts, then the Settings page, then 0019.
 
 ## Done when
