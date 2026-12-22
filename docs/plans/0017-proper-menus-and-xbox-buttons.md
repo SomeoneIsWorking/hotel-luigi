@@ -47,6 +47,31 @@ What the port adds or changes. "Seen" is a frame of the running game; "code" is 
 The game's own style, from its frames: grey bevelled plates with a thin double line, the chosen one blue with a white
 arrow at its left, the picture behind blurred, white hint text on a dark bar at the bottom.
 
+## Menu design (draft; judged on frames of the running game)
+
+The way in is an entry in the game's own menus, title and pause, beside its Options. It opens a list of four pages plus
+Quit; a page holds only its rows. No row scrolls and no text names a file, a library or a key of an ini.
+
+| Page | Rows |
+|---|---|
+| Picture | Fullscreen; Resolution (with Match display); Upscaling; Upscaling quality; Frame rate; Frame generation; HDR, only on an HDR display; Wide picture, only on a display wider than 16:9 |
+| Sound | Volume; Surround, only when the output has the speakers |
+| Controls | Button pictures; Confirm button; Invert camera left/right; Invert camera up/down; Stick dead zone; Mouse speed; Change buttons; Change keys |
+| Game | Language; Show health and money |
+
+- Resolution, Upscaling, Upscaling quality, Frame rate and Frame generation are rows the user asked for or shaped (0006,
+  0013, 0014, 0015, 0016) and keep that behaviour: only what the GPU runs is offered, and the quality shows its height.
+  Upscaling quality and Frame generation show only while Upscaling is on.
+- Decided by the port instead of a row: window size (dragged), vertical sync, console mode (docked), shadow resolution,
+  debanding (on), sharpness, picture fit (keeps its shape), frame generation's type and HUD handling, HDR format, white,
+  peak and gamma, ray tracing (off) and the performance overlay. Their `graphics.ini` keys stay and are obeyed.
+- On this PC no setting differs from the shipped default (checked 2026-12-22), so no row stays on that ground. The
+  Ally's settings are to be checked before the rows go.
+- Look: the game's grey plates, blue for the chosen one with its white arrow, the blurred picture behind, its fonts, its
+  hint bar with the buttons, its sounds and its slide and fade. The game's own drawing and sounds are used where they
+  can be called; how its options screen is built is the next thing to find out.
+- Buttons: the `gamepad-xbox360` set of `port-assets`, sticks included, in text, hint bars and pictures.
+
 ## Progress
 
 - 2026-12-22: audit from the code and earlier runs. Frames of the pause menu, the options, dialog and the Xbox set are
