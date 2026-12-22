@@ -66,7 +66,7 @@ place. No text names a file, a library or a key of an ini.
 | Upscaling | Upscaling; Quality; Frame Generation |
 | Sound | Volume |
 | Camera | Invert Left/Right; Invert Up/Down; Stick Dead Zone; with a mouse only Mouse Speed |
-| Buttons, or Keys with a keyboard | Action; its Button or Key; All Buttons or All Keys (reset) |
+| Buttons, or Keys with a keyboard | a list of every action and its button or key, six rows at a time; last All Buttons or All Keys (reset) |
 | Game | Health and Money; Hints from E. Gadd, once given; Quit to Desktop |
 | to come | Connect Controllers |
 
@@ -103,7 +103,10 @@ place. No text names a file, a library or a key of an ini.
   kept in the ini, a key taken, the hints switch, Controls unchanged afterwards. What the rows do there: resolution 1.0 -> 1.2 made 41
   images again; 144 fps gave 67-90 instead of 60; volume 100% -> Muted took the peak from about 8000 to 0. In the red look
   the third entry's old name showed behind the new one (a second text over the first): fixed.
-  Still to see: Quit to Desktop closing the game, the reset of the keys, and the dead zone, which needs a real stick.
+- 2026-12-22: Buttons and Keys are lists of six rows. On the Ally, both looks: the list scrolls and goes round, a key and a button
+  change and their reset puts the file back as it was, Quit to Desktop closes the game, Controls is unchanged afterwards. The
+  list's PC Settings row has a dark plate behind it in the look of blue plates. Co-op with two controllers starts with nothing extra; with one,
+  the port's own box "Connect controllers" still shows over the pause menu. Still to see: the dead zone, which needs a real stick.
 - 0018 is intended: button positions stay the Switch's. Order: the prompts, then the Settings page, then 0019.
 
 ## Done when

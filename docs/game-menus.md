@@ -33,8 +33,12 @@ What the lifted code and a running copy show about the game's 2D screens; the po
 
 - A part (24 bytes) has its kind in the low four bits of +0 (2 picture, 4 text, 5 group, 7 nested scene) and 0x40 for
   visible, the first child at +2 and the next sibling at +3 (times 24), its node at +8 and its current key at +16.
-- After a change the node's +24 takes 1 (place) or 0x20 (shown or hidden), and +28 of it and every parent takes 0x80. Without
+- After a change the node's +24 takes 1 (place and size), 0x10 (opacity) or 0x20 (shown or hidden), and +28 of it and every parent takes 0x80. Without
   that the change waits for the next opening.
+- A key has its place at +16, its size at +40 and, of a picture, opacity at +64 and colour at +72; of a text, colour at +128, box at
+  +144 and alignment at +162 (0x14 left, 0x15 centre, 0x16 right). A node has its scale on the screen at +56 and +76, its place there at +104 (of a text the corner of its box, not the point it is aligned to); the
+  screen is 1600 x 900 with 0 in the middle.
+- A row cannot be copied within reason: the file loader builds its parts, nodes, drawing and animations together.
 - **Keys belong to the scene and outlive the page.** What the port changes is put back when its page closes, or the game's own
   page opens with it. A part has a key for chosen and one for not, each with its own text.
 - Texts of kind 3 are readers of a string object (first reader at +16 of it, the next at +96 of the key). A part links
@@ -53,6 +57,8 @@ What the lifted code and a running copy show about the game's 2D screens; the po
 - A press on a row reaches the page as event 4 (`0xa5160`); the port's press runs after the game's.
 - LB and RB turn the pages with the tabs the game uses for Luigi and Gooigi. The pad's picture is beside the tabs, its lines
   beside the title, the rows' rules after the first row.
+- A page of more than three rows is a list: the chosen row is the game's first, the five around it are the labels of the pad's picture.
+- In the look of blue plates the third entry had nothing behind it but the game; the line above it, stretched, is its plate.
 - Three rows a page: options are grouped by topic, and one a player would not touch has no row.
 - Values are those of the PC menu (`runtime/pcmenu_rows.h`), so both write the same file.
 
