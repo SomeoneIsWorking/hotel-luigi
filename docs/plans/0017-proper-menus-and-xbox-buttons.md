@@ -64,11 +64,9 @@ place. No text names a file, a library or a key of an ini.
 |---|---|
 | Display | Full Screen; Resolution (with Match Display); Frame Rate |
 | Upscaling | Upscaling; Quality; Frame Generation |
-| Sound | Volume |
-| Camera | Invert Left/Right; Invert Up/Down; Stick Dead Zone; with a mouse only Mouse Speed |
-| Controllers | Player 1; Player 2: which controller is whose, left and right hand the player another one |
+| Controllers | Player 1; Player 2: which controller is whose, left and right hand the player another one; Invert Left/Right; Invert Up/Down; Stick Dead Zone; with a mouse only Mouse Speed |
 | Buttons, or Keys with a keyboard | a list of every action and its button or key, six rows at a time; last All Buttons or All Keys (reset) |
-| Game | Health and Money; Hints from E. Gadd, once given; Quit to Desktop |
+| Game | Volume; Health and Money; Hints from E. Gadd, once given; Quit to Desktop |
 
 - Reset and Quit ask "Are You Sure?" in their own row; the second press within four seconds does it.
 
@@ -112,6 +110,10 @@ place. No text names a file, a library or a key of an ini.
 - 2026-12-23: a Controllers page says which controller is Player 1's and Player 2's and gives them another. The port's list "press
   L + R", which came up whenever two pads were connected, is gone. The port's box "Connect controllers" is left where the game needs more
   controllers than there are outside that dialog: one lost during co-op, and the modes for more than two players.
+- 2026-12-23: seven pages became five, since several held one row: the camera's rows are with the controllers, the volume is
+  on Game. Upscaling stays a page: two more rows appear on it once it is on. On the Ally the second controller brings out
+  Gooigi and moves him.
+- 2026-12-23: the Guide opens ([0019](../issues/0019-guide-opens-nothing.md)): the game's own pages, with the Xbox buttons in them.
 - 0018 is intended: button positions stay the Switch's. Order: the prompts, then the Settings page, then 0019.
 
 ## Done when

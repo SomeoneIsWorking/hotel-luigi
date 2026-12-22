@@ -69,4 +69,18 @@ What the lifted code and a running copy show about the game's 2D screens; the po
 - Its answer opens the system's controller screen (`0x690ab0`, on a thread of its own). `coop_dialog.c` asks for the second
   controller before that, so the system's screen has nothing to ask there. With enough controllers it shows nothing anywhere.
 
+## The Guide
+
+- The game starts the console's web browser on a document of its package (`web_ShowOfflineHtmlPage`):
+  `htmlcontents.htdocs/html/<language>/index.html?ctrl=<n>&flags=<10 bits>`, or `tower.html` from the ScareScraper. The bits, lowest first, are
+  what the player has met: the owner, King Boo, the vacuum, the Dark-Light, E. Gadd, the plunger, Gooigi, the ScareScraper, the shop, the TV.
+- `hlbuild guide` unpacks the document to `targets/guide`, with the update's changes (six of its videos); setup does it. It is a
+  game file: never in git or a release.
+- `webdoc.c` lays out and paints the pages (the HTML and CSS they use, WOFF, WebP) and `guide.c` does what their scripts do.
+  Its picture covers the held game (`pcmenu_cover_*`), as the green panel's does. Only what moved is painted again; large shapes are
+  shared between six threads.
+- Buttons on the pages come from `prompts_picture`, so they follow the style in use. The pictures of buttons being pressed are
+  files on the console (`PRESS` lists them) and are drawn anew.
+- A press is kept until the page takes it: the pad has a thread of its own, since a video's start can take longer than a press.
+
 To look at it: `LM3_DEBUG=1` starts in the level list and `LM3_DEBUG_CMD` takes `level <n>` (once a run; a second one crashes).

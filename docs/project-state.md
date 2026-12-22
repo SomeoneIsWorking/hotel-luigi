@@ -22,7 +22,7 @@ Current focus: S019 and S020, the plan [0017](plans/0017-proper-menus-and-xbox-b
 | S016 | Upscaler provider and preset are separate settings | verified | panel rows on this PC, FSR 3.1 at the chosen preset, fork `4e4e3ca` ([0014](plans/0014-upscaler-provider-and-preset.md)) | G003 |
 | S017 | Resolution row is the output; the preset shows its render height | verified | panel on this PC ([0015](plans/0015-output-resolution-then-upscaling.md)) | G003 |
 | S018 | Resolution can match the display | verified | 1800p window on this PC, fork `801860f`; a live resize not shown ([0016](plans/0016-resolution-match-display.md)) | G003 |
-| S019 | The port's options are part of the game's own menus | partial | PC Settings in the game's Settings, both looks; co-op's dialog asks for the second controller; a controller lost in co-op, the modes for more players and the shader screen still show the port's own look ([0017](plans/0017-proper-menus-and-xbox-buttons.md)) | G003 |
+| S019 | The port's options are part of the game's own menus | partial | PC Settings in the game's Settings, both looks; co-op's dialog asks for the second controller; the Guide opens; a controller lost in co-op, the modes for more players and the shader screen still show the port's own look ([0017](plans/0017-proper-menus-and-xbox-buttons.md)) | G003 |
 | S020 | Xbox buttons everywhere the game shows a button | partial | the shared `port-assets` buttons, seen in hint bars, dialogs, the map bar, a room prompt, the Controls page and the co-op dialog; tutorials, ZL + ZR pictures and button models not seen yet ([0017](plans/0017-proper-menus-and-xbox-buttons.md), [0020](issues/0020-controller-picture-looked-bad.md)) | G003 |
 
 ## Comparison baseline
