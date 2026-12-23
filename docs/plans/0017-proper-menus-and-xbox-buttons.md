@@ -65,6 +65,7 @@ game's three-row pages with the port's rows, LB and RB between them. The green p
 | Upscaling | Upscaling; Quality; Frame Generation |
 | Controllers | Player 1; Player 2: which controller is whose, left and right hand the player another one; Invert Left/Right; Invert Up/Down; Stick Dead Zone; with a mouse only Mouse Speed |
 | Buttons, or Keys with a keyboard | a list of every action and its button or key, six rows at a time; last All Buttons or All Keys (reset) |
+| ScareScraper | Timer; Traps; Online Play; with Steam also Who Can Join and Join with a Code, or in a room Room Code and Invite Friends |
 | Game | Volume; Health and Money; Hints from E. Gadd, once given; Quit to Desktop |
 
 - Reset and Quit ask "Are You Sure?" in their own row; the second press within four seconds does it.
@@ -120,6 +121,8 @@ game's three-row pages with the port's rows, LB and RB between them. The green p
 - 2026-12-23: the green panel is removed. Its options without a row are still read from the ini files.
 - 2026-12-23: with that build (fork d6d1143) the five settings pages in both looks and the FAQ page were seen again on Fedora, and
   Fedora's install has it. The Ally went off the network before its turn; it still has bc1dd74.
+- 2026-12-23: a ScareScraper page for the options that came with upstream's v0.4.3 ([0021](0021-release-the-fork.md)); seen in both looks. A
+  title says "(1/17)" only when some rows are out of sight. Online play itself was not tried.
 - 0018 is intended: button positions stay the Switch's. Order: the prompts, then the Settings page, then 0019.
 
 ## Done when
