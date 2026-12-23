@@ -24,12 +24,12 @@ of the Kingdom, Luigi's Mansion 3 and Super Mario Sunshine.
 ## Where it is built
 
 In the maintained fork (`upstream/`, GPL-3.0, branch `ally-perf`): the port's menu is `runtime/pcmenu.c` and
-`runtime/nvn_vk_pcmenu.c`, the button art `games/lm3/runtime/prompts.c` and `runtime/prompt_art.h`, the pad mapping
+`runtime/nvn_vk_pcmenu.c`, its own screens `games/lm3/runtime/port_screens.c`, the button art `games/lm3/runtime/prompts.c` and `runtime/prompt_art.h`, the pad mapping
 `runtime/nnpad_sdl.c`.
 
 ## Audit
 
-What the port adds or changes. "Seen" is a frame of the running game; "code" is read in the fork and still to be seen.
+What the port added or changed when the work began. "Seen" is a frame of the running game; "code" is read in the fork and still to be seen.
 
 | Place | Now | From |
 |---|---|---|
@@ -57,8 +57,7 @@ plates, value rows (Hints from E. Gadd), a slider (brightness) and an "Apply cha
 ## Menu design (draft; judged on frames of the running game)
 
 The way in is the game's own Settings page (pause menu, Guide/Settings > Settings): its third entry, PC Settings, opens the
-game's three-row pages with the port's rows, LB and RB between them. The green panel goes once everything in it has a
-place. No text names a file, a library or a key of an ini.
+game's three-row pages with the port's rows, LB and RB between them. The green panel is gone (2026-12-23). No text names a file, a library or a key of an ini.
 
 | Page | Rows |
 |---|---|
@@ -114,6 +113,11 @@ place. No text names a file, a library or a key of an ini.
   on Game. Upscaling stays a page: two more rows appear on it once it is on. On the Ally the second controller brings out
   Gooigi and moves him.
 - 2026-12-23: the Guide opens ([0019](../issues/0019-guide-opens-nothing.md)): the game's own pages, with the Xbox buttons in them.
+- 2026-12-23: the user accepted the Guide, but E. Gadd covered text on its FAQ page; the text now keeps clear of him.
+- 2026-12-23: the shader screen of the first start and the box "Connect controllers" have the look of the Guide's pages. On the Ally:
+  a first start from 0 to 97 % and into the game; a controller lost in co-op brought the screen up, its return went on with the
+  game, B went on alone. The game has no screen for either moment ([game-menus](../game-menus.md)).
+- 2026-12-23: the green panel is removed. Its options without a row are still read from the ini files.
 - 0018 is intended: button positions stay the Switch's. Order: the prompts, then the Settings page, then 0019.
 
 ## Done when

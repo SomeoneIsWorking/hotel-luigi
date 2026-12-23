@@ -8,8 +8,9 @@ installs it, measures it and keeps its records. General rules: the workspace `AG
 - `upstream/`: submodule, the fork `SomeoneIsWorking/hotel-luigi-recomp` (GPL-3.0), branch `ally-perf`. All port code is
   a commit there, pinned here; none of it is copied into this MIT repo. Never start an agent session inside it: it
   carries third-party `.claude/` and `.mcp.json` settings.
-  - `runtime/pcmenu.c`, `nvn_vk_pcmenu.c`: the port's own menu. `games/lm3/runtime/prompts.c`, `runtime/prompt_art.h`:
-    button art. `runtime/nnpad_sdl.c`: pads. `games/lm3/runtime/game_shim_eh.c`: host versions of game functions.
+  - `runtime/pcmenu.c`, `nvn_vk_pcmenu.c`: the options and what is drawn over the game. `runtime/nnpad_sdl.c`: pads.
+  - In `games/lm3/runtime/`: `port_screens.c` the first start and too few controllers, `guide.c` and `webdoc.c` the Guide,
+    `prompts.c` button art (with `runtime/prompt_art.h`), `game_shim_eh.c` host versions of game functions.
 - `tools/hotel/`: the maintainer tool. `docs/setup.md`: machines, paths, commands. `docs/performance.md`: measurements.
 - `scratch/`: run output. No game file, frame dump or lifted code is ever committed.
 

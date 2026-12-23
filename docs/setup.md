@@ -54,7 +54,8 @@ from `port-assets` (beside this repo under `shared/`, or `PORT_ASSETS_DIR`) with
 The build passes `CPATH=/usr/include/ffmpeg`: Fedora keeps the FFmpeg headers there and hlbuild looks for
 `<libavformat/avformat.h>`.
 
-Shortcuts start `build/hotel-luigi-game --play` (the launcher skipping its screens); `F1` in game opens the settings.
+Shortcuts start `build/hotel-luigi-game --play` (the launcher skipping its screens); the settings are in the
+pause menu: Settings, PC Settings.
 On a machine with openSU (`~/.local/bin/opensu`), `install` also adds the menu entry to its library (`opensu games add`,
 once: a re-run finds it listed, as openSU would add the same file twice), and removes an entry of ours whose
 launcher moved: openSU lists only games added to it.

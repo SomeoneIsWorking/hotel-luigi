@@ -60,7 +60,7 @@ What the lifted code and a running copy show about the game's 2D screens; the po
 - A page of more than three rows is a list: the chosen row is the game's first, the five around it are the labels of the pad's picture.
 - In the look of blue plates the third entry had nothing behind it but the game; the line above it, stretched, is its plate.
 - Three rows a page: options are grouped by topic, and one a player would not touch has no row.
-- Values are those of the PC menu (`runtime/pcmenu_rows.h`), so both write the same file.
+- The options and their values are in `runtime/pcmenu.c` (`pcmenu_rows.h`); it writes the ini files.
 
 ## The co-op dialog
 
@@ -77,10 +77,20 @@ What the lifted code and a running copy show about the game's 2D screens; the po
 - `hlbuild guide` unpacks the document to `targets/guide`, with the update's changes (six of its videos); setup does it. It is a
   game file: never in git or a release.
 - `webdoc.c` lays out and paints the pages (the HTML and CSS they use, WOFF, WebP) and `guide.c` does what their scripts do.
-  Its picture covers the held game (`pcmenu_cover_*`), as the green panel's does. Only what moved is painted again; large shapes are
+  Its picture covers the held game (`pcmenu_cover_*`). Only what moved is painted again; large shapes are
   shared between six threads.
 - Buttons on the pages come from `prompts_picture`, so they follow the style in use. The pictures of buttons being pressed are
   files on the console (`PRESS` lists them) and are drawn anew.
+- On the FAQ page the text has a wider margin than on the console, where E. Gadd covers parts of it.
 - A press is kept until the page takes it: the pad has a thread of its own, since a video's start can take longer than a press.
+
+## The port's own screens
+
+- Two moments have no screen of the game: the first start, when shaders are prepared before the game has loaded anything, and too few
+  controllers, which can happen anywhere. `port_screens.c` shows pages of the port's own (`screens/`) with the Guide's painter, style
+  sheets, pictures and fonts. Without the Guide's document they are plain, in the port's font.
+- `controllers_screen` answers the game's call for the system's controller screen (`nnhid.c`): a frame for each
+  player with a controller or a keyboard in it, B gives up.
+- To see the first start again: `HL_VK_CACHE=<empty folder>`.
 
 To look at it: `LM3_DEBUG=1` starts in the level list and `LM3_DEBUG_CMD` takes `level <n>` (once a run; a second one crashes).

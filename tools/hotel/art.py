@@ -21,7 +21,7 @@ PICTURES = {
     BUTTONS: ("face_a", "face_b", "face_x", "face_y", "lb", "rb", "lt", "rt", "ls", "rs", "stick", "stick_l", "stick_r",
               "stick_press", "stick_vertical", "ls_vertical", "dpad", "dpad_up", "dpad_down", "dpad_left", "dpad_right",
               "menu", "view", "guide"),
-    DEVICES: ("gamepad_front", "gamepad_flat"),
+    DEVICES: ("gamepad_front", "gamepad_flat", "keyboard"),
 }
 SIDE = {BUTTONS: 128, DEVICES: 512}
 VIEW_BOX = 72
