@@ -75,7 +75,8 @@ upstream/scripts/release/release.py --work <drive>/Games/hotel-luigi-build/relea
 Linux gets an AppImage, Windows a zip cross-built in the same container. Both hold the launcher, the source and the compilers, and build
 the game on the player's PC from the player's copy. Libraries are pinned by checksum in `scripts/release/archives.py`. Before a release
 each package is unpacked, builds the game and plays from a copied save; the Windows one under Wine as a user with a non-ASCII name and
-its own home. The name and version come from `runtime/product.h`.
+its own home. They are uploaded as a draft, downloaded again and tested from there; the draft is published when both pass. The name comes
+from `runtime/product.h`, the version from `--version`.
 
 There is no Mac package: upstream's needs Homebrew libraries on the player's Mac, which the release rules do not allow. It needs its
 libraries bundled first.
