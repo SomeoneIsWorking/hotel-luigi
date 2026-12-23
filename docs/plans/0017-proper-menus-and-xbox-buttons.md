@@ -118,6 +118,8 @@ game's three-row pages with the port's rows, LB and RB between them. The green p
   a first start from 0 to 97 % and into the game; a controller lost in co-op brought the screen up, its return went on with the
   game, B went on alone. The game has no screen for either moment ([game-menus](../game-menus.md)).
 - 2026-12-23: the green panel is removed. Its options without a row are still read from the ini files.
+- 2026-12-23: with that build (fork d6d1143) the five settings pages in both looks and the FAQ page were seen again on Fedora, and
+  Fedora's install has it. The Ally went off the network before its turn; it still has bc1dd74.
 - 0018 is intended: button positions stay the Switch's. Order: the prompts, then the Settings page, then 0019.
 
 ## Done when
