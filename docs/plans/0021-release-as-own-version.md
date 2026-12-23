@@ -49,6 +49,18 @@ are checked in the running game and the green panel is gone.
 - In a room only for those invited, the code is copied to the clipboard when the room opens and a note says so: the game's Settings
   are likely out of reach in the waiting room (neither is checked in the game).
 
+- 2026-12-23, steps 3 to 5: [v1.0.0](https://github.com/SomeoneIsWorking/hotel-luigi-recomp/releases/tag/v1.0.0) is released from fork `da64bba`
+  with a Linux AppImage and a Windows zip, built by the fork's `scripts/release/` (`docs/setup.md`). The hosted workflows are
+  gone from the fork. The name is defined once, in `runtime/product.h`.
+- Licence: the fork and its packages are GPL-3.0 as a whole; the button art drawn from `port-assets` stays MIT and is named in
+  `NOTICE.md`. This repo holds none of the port's code and stays MIT. The release names its source revision.
+- Checked: each package built the game from the real copy and reached the story from a copied save, on Fedora and, for the
+  Windows one, under Wine as a user named `Łukasz`.
+- Not checked: Windows itself, the setup inside RecompLauncher, online play, two real pads (the user will try the last two).
+- The listing was submitted by the coordinator on 2026-12-23 (submission 25732) with four pictures of v1.0.0; it is in review.
+- Left: the listing's acceptance and one install through RecompLauncher; a Mac package (needs bundled libraries); the user's word on the
+  name; Discord status, off until the user makes a Discord application for it.
+
 ## Done when
 
 A release of the fork can be installed through RecompLauncher and plays from the player's own copy, with its source,

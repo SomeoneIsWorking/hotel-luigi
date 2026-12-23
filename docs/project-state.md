@@ -24,6 +24,7 @@ Current focus: S019 and S020, the plan [0017](plans/0017-proper-menus-and-xbox-b
 | S018 | Resolution can match the display | verified | 1800p window on this PC, fork `801860f`; a live resize not shown ([0016](plans/0016-resolution-match-display.md)) | G003 |
 | S019 | The port's options are part of the game's own menus | partial | PC Settings in the game's Settings, both looks; co-op's dialog asks for the second controller; the Guide opens; the green panel is gone; a lost controller and the shader screen have the Guide's look; the user has not judged those two ([0017](plans/0017-proper-menus-and-xbox-buttons.md)) | G003 |
 | S020 | Xbox buttons everywhere the game shows a button | partial | the shared `port-assets` buttons, seen in hint bars, dialogs, the map bar, a room prompt, the Controls page and the co-op dialog; tutorials, ZL + ZR pictures and button models not seen yet ([0017](plans/0017-proper-menus-and-xbox-buttons.md), [0020](issues/0020-controller-picture-looked-bad.md)) | G003 |
+| S021 | Released as its own version for Linux and Windows | partial | [v1.0.0](https://github.com/SomeoneIsWorking/hotel-luigi-recomp/releases/tag/v1.0.0), both packages built the game and played it (Windows under Wine); the RecompLauncher listing is in review; no Mac package, not tried on Windows ([0021](plans/0021-release-as-own-version.md)) | G004 |
 
 ## Comparison baseline
 

@@ -5,7 +5,7 @@ installs it, measures it and keeps its records. General rules: the workspace `AG
 
 ## Layout
 
-- `upstream/`: submodule, the fork `SomeoneIsWorking/hotel-luigi-recomp` (GPL-3.0), branch `ally-perf`. All port code is
+- `upstream/`: submodule, the fork `SomeoneIsWorking/hotel-luigi-recomp` (GPL-3.0), branch `main`. All port code is
   a commit there, pinned here; none of it is copied into this MIT repo. Never start an agent session inside it: it
   carries third-party `.claude/` and `.mcp.json` settings.
   - `runtime/pcmenu.c`, `nvn_vk_pcmenu.c`: the options and what is drawn over the game. `runtime/nnpad_sdl.c`: pads.

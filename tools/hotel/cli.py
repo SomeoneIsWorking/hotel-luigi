@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 from . import art, build, capture, install, perf, saves
-from .hosts import HOSTS
+from .hosts import BUILD_HOSTS, HOSTS, INSTALL_HOSTS
 
 
 def run_name(v: str) -> str:
@@ -20,17 +20,16 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="hotel", description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build", help="sync upstream to the host's build tree and build the game from the user's dump")
-    b.add_argument("--host", choices=HOSTS, default="ally")
+    b.add_argument("--host", choices=BUILD_HOSTS, default="local")
     b.add_argument("--from", dest="from_step", help="rerun hlbuild setup from this step (e.g. link after a build setting changed)")
     b.add_argument("--runtime", action="store_true", help="only the port's own runtime, in a tree that is built already (seconds)")
     b.add_argument("--jobs", type=int, default=build.JOBS, help="compile jobs at once")
     i = sub.add_parser("install", help="install a build into Games/hotel-luigi in the home folder with menu and Desktop shortcuts")
-    i.add_argument("--host", choices=HOSTS, default="ally", help="where to install")
-    i.add_argument("--from", dest="source", choices=HOSTS, default="ally", help="whose build tree to install")
+    i.add_argument("--host", choices=INSTALL_HOSTS, default="local", help="where to install")
+    i.add_argument("--from", dest="source", choices=BUILD_HOSTS, default="local", help="whose build tree to install")
     s = sub.add_parser("import-save", help="copy this machine's eden save of the game into the host's install")
-    s.add_argument("--host", choices=HOSTS, default="ally")
-    m = sub.add_parser("perf", help="one scripted, measured run (hidden window); results in scratch/perf/")
-    m.add_argument("--host", choices=HOSTS, default="ally")
+    s.add_argument("--host", choices=INSTALL_HOSTS, default="local")
+    m = sub.add_parser("perf", help="one scripted, measured run of this machine's install (hidden window); results in scratch/perf/")
     m.add_argument("--scenario", choices=perf.SCENARIOS, default="new-game",
                    help="new-game: title to the lobby; save: the imported save, walking")
     m.add_argument("--name", required=True, type=run_name, help="run name (a folder under build/playtest/ on the host)")
@@ -74,5 +73,5 @@ def main(argv: list[str] | None = None) -> int:
         else:
             capture.stop()
     else:
-        perf.run(HOSTS[a.host], a.name, a.seconds, a.settings, a.scenario)
+        perf.run(HOSTS["local"], a.name, a.seconds, a.settings, a.scenario)
     return 0

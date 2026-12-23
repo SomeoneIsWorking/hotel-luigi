@@ -49,6 +49,7 @@ def build(host: Host, from_step: str | None = None, jobs: int = JOBS) -> None:
         "cmake -S launcher -B build/launcher -G Ninja -DCMAKE_BUILD_TYPE=Release\n"
         f"cmake --build build/launcher -j{jobs}\n",
         in_box=True,
+        jobs=jobs,
     )
 
 
@@ -59,4 +60,5 @@ def build_runtime(host: Host, jobs: int = JOBS) -> None:
         _env(host) + f"cargo build -j{jobs} --release --manifest-path tools/hlbuild/Cargo.toml\n"
         f"nice taskset -c 0-{jobs - 1} tools/hlbuild/target/release/hlbuild link\n",
         in_box=True,
+        jobs=jobs,
     )

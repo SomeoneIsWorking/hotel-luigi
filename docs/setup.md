@@ -4,9 +4,9 @@
 
 ## Upstream
 
-`upstream/` is our fork [SomeoneIsWorking/hotel-luigi-recomp](https://github.com/SomeoneIsWorking/hotel-luigi-recomp) of [Zexyen/Hotel-Luigi](https://github.com/Zexyen/Hotel-Luigi) (GPL-3.0; remote `zexyen` in the submodule), a static recompilation of
+`upstream/` is the maintained fork [SomeoneIsWorking/hotel-luigi-recomp](https://github.com/SomeoneIsWorking/hotel-luigi-recomp) of [Zexyen/Hotel-Luigi](https://github.com/Zexyen/Hotel-Luigi) (GPL-3.0; remote `zexyen` in the submodule), a static recompilation of
 Luigi's Mansion 3 1.4.0: `hlbuild` lifts the user's ARM64 `main` to C, compiles it and links it against a native
-runtime (Vulkan 1.3, SDL3, FFmpeg). Our changes are commits on the fork, pinned by revision here; this repo copies none of its code.
+runtime (Vulkan 1.3, SDL3, FFmpeg). Its changes are commits on the fork, pinned by revision here; this repo copies none of its code.
 
 Vetting before the first build (v0.2.27, `707f9dd`): all network use is the launcher's self-update (GitHub releases of
 Zexyen/Hotel-Luigi, SHA-256 checked, off in a source build since it has no release version), `hlbuild runtimes`
@@ -17,34 +17,38 @@ plugin and MCP server for an agent session opened inside `upstream/`; never star
 
 ## Machines and paths
 
-| | Build tree | Install | Dump | Keys |
-|---|---|---|---|---|
-| Ally (`ssh ally`) | `~/agents/hotel-luigi/upstream` (built in `my-distrobox`) | `~/Games/hotel-luigi` | `~/ROM/Switch/Luigi’s Mansion 3 [...]/` | `~/.local/share/eden/keys/prod.keys` |
-| Fedora | `$HOTEL_GAMES_ROOT/hotel-luigi-build/upstream` (`build --host local`, when the Ally is off) | `$HOTEL_GAMES_ROOT/hotel-luigi` | `$HOTEL_ROM_ROOT/Switch/Luigi’s Mansion 3 [...]/` (this machine's ROM drive) | same |
+| `--host` | Build tree | Install | Dump and keys |
+|---|---|---|---|
+| `local` (Fedora) | `$HOTEL_GAMES_ROOT/hotel-luigi-build/upstream` | `$HOTEL_GAMES_ROOT/hotel-luigi` | `$HOTEL_ROM_ROOT/Switch/Luigi’s Mansion 3 [...]/`, `~/.local/share/eden/keys/prod.keys` |
+| `ally` (the agents' account) | `~/agents/hotel-luigi/upstream`, built in `my-distrobox` through `~/agents/turn.py`; none kept there now | none | the player's, read in place |
+| `ally-player` (the player's account) | none | `~/Games/hotel-luigi` | |
 
-Builds run on the Ally; Fedora's install is copied from the Ally's build tree (same Fedora release and libraries).
-Fedora's games live on its games drive, not in `/home` (the user's word, 2026-12-11): every local command runs
-with `HOTEL_ROM_ROOT=<drive>/ROM HOTEL_GAMES_ROOT=<drive>/Games`, `<drive>` being that games drive. Without `HOTEL_GAMES_ROOT` the install goes to
+Fedora builds, and every update goes to both installs: `install --host local`, then `install --host ally-player` (both run the same
+Fedora release). In the player's account only the install happens; openSU's command runs through `agent-quiet-run`. `install`
+refuses while the game runs on that machine. A build on the Ally has not been made since its accounts were split (2026-12-23);
+its queue, build box, dump and keys were checked.
+
+Fedora's games live on its games drive, not in `/home`: every local command runs with
+`HOTEL_ROM_ROOT=<drive>/ROM HOTEL_GAMES_ROOT=<drive>/Games`. Without `HOTEL_GAMES_ROOT` the install goes to
 `~/Games` and the build tree to `build/upstream` in this repo. The build tree sits beside the install so the
-install can hard-link to it. When the Ally is off, Fedora builds itself (`build --host local`, then
-`install --host local --from local`). The other way, `install --host ally --from local` puts Fedora's build on the
-Ally without a compile there (both run the same Fedora release). Every update covers both machines. Fedora has no system lld (installing it needs the user's sudo), so Fedora's own
+install can hard-link to it.
+
+Fedora has no system lld (installing it needs the user's sudo), so Fedora's own
 `lld` and `lld-libs` packages, matching the installed clang, are unpacked without root into `~/.local/opt/lld`
 (`dnf download lld-<ver> lld-libs-<ver>`, then `rpm2cpio <rpm> | cpio -idm` there); `build` puts them on PATH when present.
-Otherwise this machine never compiles the game. The install holds the runtime, launcher, `targets/` and `scripts/`, not build
-intermediates; on the Ally it is hard-linked to the build tree. `config/`, `mods/` and saves (`build/userdata`) in an
+The install holds the runtime, launcher, `targets/` and `scripts/`, not build
+intermediates; on Fedora it is hard-linked to the build tree. `config/`, `mods/` and saves (`build/userdata`) in an
 existing install are never overwritten.
 
 ## Commands
 
 ```sh
-uv run --frozen python -m tools.hotel build                        # build on the Ally
-uv run --frozen python -m tools.hotel build --host local --runtime  # only the runtime (seconds); --jobs N limits it
-uv run --frozen python -m tools.hotel capture --help                # a hidden copy of the install to look at
-uv run --frozen python -m tools.hotel install                      # Ally install + menu and Desktop shortcuts
-uv run --frozen python -m tools.hotel install --host local         # Fedora install from the Ally's build + shortcuts
-uv run --frozen python -m tools.hotel install --host ally --from local  # Ally install from this machine's build
-uv run --frozen python -m tools.hotel import-save [--host local]   # this machine's eden save into the install
+uv run --frozen python -m tools.hotel build --from link --jobs 4   # after a runtime change; without --from everything
+uv run --frozen python -m tools.hotel build --runtime              # only the runtime (seconds)
+uv run --frozen python -m tools.hotel capture --help               # a hidden copy of the install to look at
+uv run --frozen python -m tools.hotel install                      # Fedora's install + menu and Desktop shortcuts
+uv run --frozen python -m tools.hotel install --host ally-player   # the Ally's install from the same build
+uv run --frozen python -m tools.hotel import-save [--host ally-player]  # this machine's eden save into the install
 uv run --frozen python -m tools.hotel perf --name <run> [--scenario save] [frame_rate=60 ...]
 ```
 
@@ -60,12 +64,31 @@ On a machine with openSU (`~/.local/bin/opensu`), `install` also adds the menu e
 once: a re-run finds it listed, as openSU would add the same file twice), and removes an entry of ours whose
 launcher moved: openSU lists only games added to it.
 
+## Release
+
+The fork's `scripts/release/release.py` (in `upstream/`; `--help`) builds both packages here, never on hosted runners:
+
+```sh
+upstream/scripts/release/release.py --work <drive>/Games/hotel-luigi-build/release --image-dir <repos>/shared/ubuntu-build-image
+```
+
+Linux gets an AppImage, Windows a zip cross-built in the same container. Both hold the launcher, the source and the compilers, and build
+the game on the player's PC from the player's copy. Libraries are pinned by checksum in `scripts/release/archives.py`. Before a release
+each package is unpacked, builds the game and plays from a copied save; the Windows one under Wine as a user with a non-ASCII name and
+its own home. The name and version come from `runtime/product.h`.
+
+There is no Mac package: upstream's needs Homebrew libraries on the player's Mac, which the release rules do not allow. It needs its
+libraries bundled first.
+
 ## Measurement
 
 `perf --scenario save` loads the imported save on a copy (title, Story, the file, Load), then plays from second 90 (`perf.PLAY`:
 the left stick with the Poltergust, the flash and the burst); every frame over 1.5x the target frame time is logged with
 its cause (`HL_HITCH`) and the summary gives p50, p99, p99.9, max and presents over 1.5x and 2x per minute (`frametimes`),
 a full-size screenshot is taken every 10 s, and the game's RSS and GPU memory (DRM fdinfo) are sampled.
+
+`perf` measures this machine's install. The runs on the Ally in `docs/performance.md` were made in the player's account, which is no
+longer allowed; measuring there again needs a test copy in the agents' account, run through its queue ([0007](plans/0007-optimize-docked-ally.md)).
 
 `perf` (scenario `new-game`) runs upstream's `scripts/playtest.sh` in the install: a hidden-window scripted run from the title screen
 through the file select and opening cutscene into the hotel lobby (reached at about 210 s at any frame rate). It adds:

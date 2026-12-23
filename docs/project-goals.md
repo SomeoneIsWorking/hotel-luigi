@@ -34,3 +34,12 @@ Success conditions:
 - Performance work is judged here first; the Ally is a second target.
 
 Non-goals: optimization beyond that once play is smooth here.
+
+## G004 — The improved version is there for other players
+
+Decided by the user on 2026-12-22: the maintained fork is released as its own version of the port ([0021](plans/0021-release-as-own-version.md)).
+
+Success conditions:
+
+- Anyone with their own copy of the game can install it, from its GitHub release or through RecompLauncher, and play.
+- Licence, source and credits are in order; nothing of the game is in the repositories or the packages.

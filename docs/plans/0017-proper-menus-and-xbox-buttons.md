@@ -23,7 +23,7 @@ of the Kingdom, Luigi's Mansion 3 and Super Mario Sunshine.
 
 ## Where it is built
 
-In the maintained fork (`upstream/`, GPL-3.0, branch `ally-perf`): the port's menu is `runtime/pcmenu.c` and
+In the maintained fork (`upstream/`, GPL-3.0, branch `main`): the port's menu is `runtime/pcmenu.c` and
 `runtime/nvn_vk_pcmenu.c`, its own screens `games/lm3/runtime/port_screens.c`, the button art `games/lm3/runtime/prompts.c` and `runtime/prompt_art.h`, the pad mapping
 `runtime/nnpad_sdl.c`.
 
