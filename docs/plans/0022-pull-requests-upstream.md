@@ -22,7 +22,7 @@ Decided by the user on 2026-12-22 (relayed by the Fedora coordinator): improveme
 ## Progress
 
 - 2026-12-23: the first is open, [#243](https://github.com/Zexyen/Hotel-Luigi/pull/243): the coloured Xbox buttons as a setting, `xbox_buttons`,
-  off by default. Branch `xbox-button-colours` of the fork (`a64430e`, on their `047031c`); pictures in the fork's
+  off by default. Branch `xbox-button-colours` of the fork (`60d23b1`, on their `047031c`); pictures in the fork's
   prerelease `pr-243-media`. Checked in the running game on Fedora, with their self-tests; not on Windows or macOS.
 - Left out of it: the controller drawings and the Controls page's lines, which also need a change to a game function. They are a
   later pull request, if this one is wanted.
