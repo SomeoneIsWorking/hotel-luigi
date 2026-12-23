@@ -11,6 +11,8 @@ installs it, measures it and keeps its records. General rules: the workspace `AG
   - `runtime/pcmenu.c`, `nvn_vk_pcmenu.c`: the options and what is drawn over the game. `runtime/nnpad_sdl.c`: pads.
   - In `games/lm3/runtime/`: `port_screens.c` the first start and too few controllers, `guide.c` and `webdoc.c` the Guide,
     `prompts.c` button art (with `runtime/prompt_art.h`), `game_shim_eh.c` host versions of game functions.
+- `decomp/`: submodule, [luigis-mansion-3-decomp](https://github.com/SomeoneIsWorking/luigis-mansion-3-decomp) (MIT): names, structures and notes of the
+  game. A finding about the game goes there first, then the pin moves here.
 - `tools/hotel/`: the maintainer tool. `docs/setup.md`: machines, paths, commands. `docs/performance.md`: measurements.
 - `scratch/`: run output. No game file, frame dump or lifted code is ever committed.
 

@@ -1,7 +1,7 @@
 ---
 id: 0024
 title: A decomp repository for Luigi's Mansion 3
-status: planned
+status: done
 created: 2026-12-23
 ---
 
@@ -19,6 +19,12 @@ to move. This game has none: what is known about it sits in the port's code. The
   - short notes on how those parts of the game work, the RE frontier, prior art, and progress in the README.
 - Nothing of the C the build lifts from the game goes in: it is derived from the game.
 - Pinned by this repo, not by the fork, so merging upstream stays easy. Where Hotel Luigi names an address already, its name stays.
+
+## Progress
+
+- 2026-12-23: [luigis-mansion-3-decomp](https://github.com/SomeoneIsWorking/luigis-mansion-3-decomp) is public and pinned as `decomp/`: 108 names (70
+  functions, each checked to be a function start of `main`), 23 structures, five notes, the frontier and prior art. No decomp or symbol
+  map of this build existed. What `docs/game-menus.md` said about the game moved there. Next step: [0025](0025-addresses-from-the-decomp-symbol-map.md).
 
 ## Order
 
