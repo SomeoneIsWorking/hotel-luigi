@@ -123,6 +123,9 @@ game's three-row pages with the port's rows, LB and RB between them. The green p
   Fedora's install has it. The Ally went off the network before its turn; it still has bc1dd74.
 - 2026-12-23: a ScareScraper page for the options that came with upstream's v0.4.3 ([0021](0021-release-as-own-version.md)); seen in both looks. A
   title says "(1/17)" only when some rows are out of sight. Online play itself was not tried.
+- 2026-12-23: every button picture in the game's archives was looked up. One had been missed: the left stick held each of nine ways, with
+  a Switch "L"; it is the Xbox stick now. Seen as the picture the game is given, not yet at its place in the game: not found
+  in the first chapter (Case 01.03 to 01.10) nor on the way to a ghost in the gym. Seen there: the button over doors and over the dog's lesson.
 - 0018 is intended: button positions stay the Switch's. Order: the prompts, then the Settings page, then 0019.
 
 ## Done when

@@ -23,7 +23,7 @@ to move. This game has none: what is known about it sits in the port's code. The
 ## Progress
 
 - 2026-12-23: [luigis-mansion-3-decomp](https://github.com/SomeoneIsWorking/luigis-mansion-3-decomp) is public and pinned as `decomp/`: 108 names (70
-  functions, each checked to be a function start of `main`), 23 structures, five notes, the frontier and prior art. No decomp or symbol
+  functions, each checked to be a function start of `main`), 23 structures, six notes, the frontier and prior art. No decomp or symbol
   map of this build existed. What `docs/game-menus.md` said about the game moved there. Next step: [0025](0025-addresses-from-the-decomp-symbol-map.md).
 
 ## Order
