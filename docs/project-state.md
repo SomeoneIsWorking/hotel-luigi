@@ -26,6 +26,7 @@ Current focus: S019 and S020, the plan [0017](plans/0017-proper-menus-and-xbox-b
 | S020 | Xbox buttons everywhere the game shows a button | partial | the shared `port-assets` buttons, seen in hint bars, dialogs, the map bar, a room prompt, the Controls page, the co-op dialog, ZL + ZR and the button models; not seen in their place yet: the stick held each way, the ring while pulling a ghost ([0017](plans/0017-proper-menus-and-xbox-buttons.md), [0020](issues/0020-controller-picture-looked-bad.md)) | G003 |
 | S021 | Released as its own version for Linux and Windows | partial | [v1.0.0](https://github.com/SomeoneIsWorking/hotel-luigi-recomp/releases/tag/v1.0.0), both packages built the game and played it (Windows under Wine); the RecompLauncher listing is in review; no Mac package, not tried on Windows ([0021](plans/0021-release-as-own-version.md)) | G004 |
 | S022 | What is known about the game is in a decomp repository | verified | `decomp/`: symbol map, structures, notes ([0024](plans/0024-decomp-repository.md)); the code still writes addresses by hand ([0025](plans/0025-addresses-from-the-decomp-symbol-map.md)) | G004 |
+| S023 | ScreamPark is playable | partial | its menu pages draw right on the Ally ([0027](issues/0027-screampark-blend-missing-on-amd.md)); a match not shown: it needs two controllers | G001 |
 
 ## Comparison baseline
 
