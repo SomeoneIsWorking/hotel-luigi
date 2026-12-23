@@ -121,7 +121,7 @@ game's three-row pages with the port's rows, LB and RB between them. The green p
 - 2026-12-23: the green panel is removed. Its options without a row are still read from the ini files.
 - 2026-12-23: with that build (fork d6d1143) the five settings pages in both looks and the FAQ page were seen again on Fedora, and
   Fedora's install has it. The Ally went off the network before its turn; it still has bc1dd74.
-- 2026-12-23: a ScareScraper page for the options that came with upstream's v0.4.3 ([0021](0021-release-the-fork.md)); seen in both looks. A
+- 2026-12-23: a ScareScraper page for the options that came with upstream's v0.4.3 ([0021](0021-release-as-own-version.md)); seen in both looks. A
   title says "(1/17)" only when some rows are out of sight. Online play itself was not tried.
 - 0018 is intended: button positions stay the Switch's. Order: the prompts, then the Settings page, then 0019.
 

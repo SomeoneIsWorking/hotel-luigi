@@ -39,6 +39,16 @@ are checked in the running game and the green panel is gone.
    Mac. Upstream builds all of them in `.github/workflows/release.yml`. The Windows one is tried under Wine.
 5. The release, then the listing.
 
+## Progress
+
+- 2026-12-23: v0.4.3 is merged (steps 1 and 2; the user has not judged the ScareScraper page yet). Seen on Fedora: the story, the Guide, the
+  Settings pages. Upstream's own tests of a LAN room, the timer and the depth pyramid pass. The first start after it prepares the
+  shaders once more.
+- Online play over Steam needs a real try by the user: a test here would start Steam on the user's account. Until then the
+  release says it is untested in this version.
+- In a room only for those invited, the code is copied to the clipboard when the room opens and a note says so: the game's Settings
+  are likely out of reach in the waiting room (neither is checked in the game).
+
 ## Done when
 
 A release of the fork can be installed through RecompLauncher and plays from the player's own copy, with its source,
