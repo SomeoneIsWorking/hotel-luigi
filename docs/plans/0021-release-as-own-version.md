@@ -1,7 +1,7 @@
 ---
 id: 0021
 title: Release the fork as its own version, listed on RecompLauncher
-status: planned
+status: in-progress
 created: 2026-12-22
 ---
 
@@ -25,6 +25,19 @@ are checked in the running game and the green panel is gone.
   are in the `port-release` skill. The coordinator submits it on the website once the release exists.
 - No keys, game files, frame dumps or lifted code in the repo, the packages or the listing.
 - The `release` and `port-release` skills are followed.
+
+## Steps
+
+1. **Upstream's v0.4.3 is merged first.** On 2026-12-23 the fork was 34 commits behind: graphics fixes, setup from a `.nup`
+   without keys, graphics presets, HUD upscaling, DualSense rumble, ScareScraper options and online play over Steam or a LAN. The
+   conflicts are mostly rows added to the panel the fork removed ([0017](0017-proper-menus-and-xbox-buttons.md)); their keys in the
+   ini files keep working.
+2. The new options a player would change get a place in the game's Settings, judged by the user like the others. Online play
+   needs a page of its own (mode, who can join, invite, room code), since upstream has it only in that panel.
+3. Name, licence, credits and `recomplauncher.json`.
+4. Packages built here, not on hosted runners (`release` skill): Linux and Windows on the user's Linux machines, macOS on the
+   Mac. Upstream builds all of them in `.github/workflows/release.yml`. The Windows one is tried under Wine.
+5. The release, then the listing.
 
 ## Done when
 
