@@ -27,7 +27,7 @@ Current focus: S019 and S020, the plan [0017](plans/0017-proper-menus-and-xbox-b
 | S021 | Released as its own version for Linux and Windows | partial | [v1.0.0](https://github.com/SomeoneIsWorking/hotel-luigi-recomp/releases/tag/v1.0.0), both packages built the game and played it (Windows under Wine); the RecompLauncher listing is in review; no Mac package, not tried on Windows ([0021](plans/0021-release-as-own-version.md)) | G004 |
 | S022 | What is known about the game is in a decomp repository | verified | `decomp/`: symbol map, structures, notes ([0024](plans/0024-decomp-repository.md)); the code still writes addresses by hand ([0025](plans/0025-addresses-from-the-decomp-symbol-map.md)) | G004 |
 | S023 | ScreamPark is playable | partial | its menu pages draw right on the Ally ([0027](issues/0027-screampark-blend-missing-on-amd.md)); a match not shown: it needs two controllers | G001 |
-| S024 | The game is read from the player's packages, no second copy | partial | the Ally's install loaded a level from the packages and its copy is gone; the PC's install and a release to do ([0028](plans/0028-read-the-packages-in-place.md)) | G003 |
+| S024 | The game is read from the player's packages, no second copy | partial | both installs loaded a level from the packages and their copies are gone; a release to do ([0028](plans/0028-read-the-packages-in-place.md)) | G003 |
 
 ## Comparison baseline
 

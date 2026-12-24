@@ -40,4 +40,5 @@ from them. Rule: skill `first-run-setup`, "Read the game file in place".
   at 60 fps with only the two NSPs open. Its copy is deleted (7.1 GB).
 - Speed, MiB/s, copy and packages: Ally 4 KiB random 26.9 / 23.8, 64 KiB random 168 / 158 (four threads 451 / 320), streaming
   1478 / 1351; Fedora, busy, 4 KiB random 5.7 / 13.9, 64 KiB random 50.6 / 59.7, streaming 224 / 177.
-- To do: the player's install on Fedora in a level and its copy's deletion, the release.
+- Fedora, 2026-12-25: the player's install loaded the save (Sewer C) with only the two NSPs open; its copy is deleted (7.1 GB).
+- To do: the release.
