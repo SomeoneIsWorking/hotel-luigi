@@ -6,12 +6,15 @@ from __future__ import annotations
 import shlex
 import subprocess
 
+from . import packages
 from .hosts import DISPLAY_NAME, PRODUCT, Host
 
 # Build intermediates the game does not read at run time (the launcher finds hlbuild as build/hlbuild, as in a release).
 INTERMEDIATES = ["/build/gen_eh", "/build/obj", "/build/obj_host", "/build/obj_tables", "/build/probe",
                  "/build/game_dll.rsp", "/build/game_shim_eh.o", "/build/logs", "/build/launcher", "/build/dump", "/build/playtest",
                  "/build/perf", "/tools/hlbuild/target"]
+# Where the build tree reads the game from; each install gets its own machine's files instead (packages.name).
+BUILD_SOURCE = ["/targets/romfs"]
 PLAYER_STATE = ["/config", "/mods", "/build/userdata", "/build/run"]
 LAUNCHER = "build/hotel-luigi-game"
 ICON = "launcher/ui/img/icon.png"
@@ -27,7 +30,7 @@ def _copy(host: Host, source: Host, src: str, dst: str, excludes: list[str], lin
         link_opt = f" --link-dest={host.sh(src)}" if link else ""
         host.run(f"rsync {' '.join(shlex.quote(o) for o in opts)}{link_opt} {host.sh(src)} {host.sh(dst)}")
     elif source.ssh is None or host.ssh is None:
-        # by content: the two build trees hold the same 7 GB of game files with other dates
+        # by content: the two trees hold the same translated game with other dates
         subprocess.run(["rsync", "--checksum", *opts, source.rsync_target(src), host.rsync_target(dst)], check=True)
     else:
         raise SystemExit("install: one of the two has to be this machine")
@@ -39,10 +42,12 @@ def install(host: Host, source: Host) -> None:
     # comm holds 15 characters: hotel-luigi-game and hotel-luigi-runtime
     host.run("! pgrep -x 'hotel-luigi-gam|hotel-luigi-run' || { echo 'install: the game is running there' >&2; exit 1; }")
     host.run(f"mkdir -p {inst}/build {inst}/mods")
-    _copy(host, source, source.work + "/", host.install + "/", INTERMEDIATES + PLAYER_STATE, link=True)
+    _copy(host, source, source.work + "/", host.install + "/", INTERMEDIATES + BUILD_SOURCE + PLAYER_STATE, link=True)
     _copy(host, source, f"{source.work}/{HLBUILD}", f"{host.install}/build/hlbuild", [])
     _copy(host, source, source.work + "/config/", host.install + "/.seed/", [])
     host.run(f"[ -d {inst}/config ] || mv {inst}/.seed {inst}/config; rm -rf {inst}/.seed")
+    packages.set_copy_aside(host)
+    packages.name(host)
     shortcuts(host)
 
 

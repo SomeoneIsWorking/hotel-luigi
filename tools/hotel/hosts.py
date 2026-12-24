@@ -33,8 +33,8 @@ class Host:
     ssh: str | None = None
     box: str | None = None  # the distrobox its builds run in
     work: str | None = None  # the build tree, a copy of upstream that hlbuild writes into; None: nothing is built there
-    rom_dir: str = ""  # the user's Switch dump folder
-    keys: str = ""  # the console keys hlbuild reads in place
+    rom_dir: str = ""  # the user's packages, which the game is read from
+    keys: str = ""  # the console keys, read in place
     install: str | None = None  # the player's install; None: the account has none
     queue: str = ""  # the command heavy work goes through, as shell words
     quiet: str = ""  # the command that runs a program without reaching the player's session, as a shell word
@@ -81,7 +81,14 @@ ALLY = Host(
     queue="python3 ~/agents/turn.py",
 )
 # The player's own account on the Ally: installs only.
-ALLY_PLAYER = Host(name="ally-player", ssh="ally-player", install="Games/" + PRODUCT, quiet="agent-quiet-run")
+ALLY_PLAYER = Host(
+    name="ally-player",
+    ssh="ally-player",
+    rom_dir=f"ROM/Switch/{GAME_DIR_NAME}",
+    keys=".local/share/eden/keys/prod.keys",
+    install="Games/" + PRODUCT,
+    quiet="agent-quiet-run",
+)
 HOSTS = {h.name: h for h in (LOCAL, ALLY, ALLY_PLAYER)}
 BUILD_HOSTS = [h.name for h in HOSTS.values() if h.work]
 INSTALL_HOSTS = [h.name for h in HOSTS.values() if h.install]

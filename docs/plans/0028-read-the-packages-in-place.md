@@ -30,3 +30,14 @@ from them. Rule: skill `first-run-setup`, "Read the game file in place".
 - The product once: started, a level loaded from the packages. Then the copy goes, on each machine by itself.
 
 ## Progress
+
+- Reader: [switch-package-reader](https://github.com/SomeoneIsWorking/switch-package-reader) (MIT), pinned by the fork at
+  `runtime/third_party/switch-package-reader`. The fork's `runtime/rom_source.c` opens it from `targets/romfs/source.txt`.
+- Fedora, 2026-12-24: every file of the packages equals the extracted copy (239 files, 0 different).
+- Fedora, 2026-12-25: a test copy with only the packages reached the title, loaded the save (Sewer C) and walked there; the only
+  game files it held open were the two NSPs. A mod that replaces one file was listed as active.
+- Ally, 2026-12-25: 239 files, 0 different; the player's install, run hidden from the agents' account, loaded the save (Sewer C)
+  at 60 fps with only the two NSPs open. Its copy is deleted (7.1 GB).
+- Speed, MiB/s, copy and packages: Ally 4 KiB random 26.9 / 23.8, 64 KiB random 168 / 158 (four threads 451 / 320), streaming
+  1478 / 1351; Fedora, busy, 4 KiB random 5.7 / 13.9, 64 KiB random 50.6 / 59.7, streaming 224 / 177.
+- To do: the player's install on Fedora in a level and its copy's deletion, the release.

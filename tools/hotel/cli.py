@@ -6,7 +6,7 @@ import argparse
 import re
 from pathlib import Path
 
-from . import art, build, capture, install, perf, saves
+from . import art, build, capture, install, packages, perf, saves
 from .hosts import BUILD_HOSTS, HOSTS, INSTALL_HOSTS
 
 
@@ -27,6 +27,10 @@ def main(argv: list[str] | None = None) -> int:
     i = sub.add_parser("install", help="install a build into Games/hotel-luigi in the home folder with menu and Desktop shortcuts")
     i.add_argument("--host", choices=INSTALL_HOSTS, default="local", help="where to install")
     i.add_argument("--from", dest="source", choices=BUILD_HOSTS, default="local", help="whose build tree to install")
+    g = sub.add_parser("packages", help="the player's packages an install reads, beside the copy an older install made (targets/romfs.copy)")
+    g.add_argument("action", choices=("compare", "bench", "drop-copy"),
+                   help="compare every file, measure reading speed, or remove the copy once the game has run from the packages")
+    g.add_argument("--host", choices=INSTALL_HOSTS, default="local")
     s = sub.add_parser("import-save", help="copy this machine's eden save of the game into the host's install")
     s.add_argument("--host", choices=INSTALL_HOSTS, default="local")
     m = sub.add_parser("perf", help="one scripted, measured run of this machine's install (hidden window); results in scratch/perf/")
@@ -61,6 +65,11 @@ def main(argv: list[str] | None = None) -> int:
         art.write()
     elif a.cmd == "install":
         install.install(HOSTS[a.host], HOSTS[a.source])
+    elif a.cmd == "packages":
+        if a.action == "drop-copy":
+            packages.drop_copy(HOSTS[a.host])
+        else:
+            packages.compare(HOSTS[a.host], a.action)
     elif a.cmd == "import-save":
         saves.import_save(HOSTS[a.host])
     elif a.cmd == "capture":

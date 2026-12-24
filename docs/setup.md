@@ -60,6 +60,10 @@ The build passes `CPATH=/usr/include/ffmpeg`: Fedora keeps the FFmpeg headers th
 
 Shortcuts start `build/hotel-luigi-game --play` (the launcher skipping its screens); the settings are in the
 pause menu: Settings, PC Settings.
+The game's files are read from the player's packages (XCI or NSP, update, key file) where they are; `targets/romfs/source.txt` in
+the install names them. An install that still has the loose copy sets it aside as `targets/romfs.copy`. `packages compare` checks
+every file against it, `packages bench` times both, and `packages drop-copy` deletes it, after a level has loaded from the packages.
+
 On a machine with openSU (`~/.local/bin/opensu`), `install` also adds the menu entry to its library (`opensu games add`,
 once: a re-run finds it listed, as openSU would add the same file twice), and removes an entry of ours whose
 launcher moved: openSU lists only games added to it.
