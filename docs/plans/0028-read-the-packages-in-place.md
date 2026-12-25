@@ -41,4 +41,5 @@ from them. Rule: skill `first-run-setup`, "Read the game file in place".
 - Speed, MiB/s, copy and packages: Ally 4 KiB random 26.9 / 23.8, 64 KiB random 168 / 158 (four threads 451 / 320), streaming
   1478 / 1351; Fedora, busy, 4 KiB random 5.7 / 13.9, 64 KiB random 50.6 / 59.7, streaming 224 / 177.
 - Fedora, 2026-12-25: the player's install loaded the save (Sewer C) with only the two NSPs open; its copy is deleted (7.1 GB).
-- To do: the release.
+- 2026-12-25: released as [v1.1.0](https://github.com/SomeoneIsWorking/hotel-luigi-recomp/releases/tag/v1.1.0) from fork `72daf5d`. Both packages, downloaded from the draft first, built the game from
+  the packages and played the story, on Fedora and under Wine.

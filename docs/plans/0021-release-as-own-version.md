@@ -61,6 +61,7 @@ are checked in the running game and the green panel is gone.
 - 2026-12-23: [v1.0.1](https://github.com/SomeoneIsWorking/hotel-luigi-recomp/releases/tag/v1.0.1) from fork `fb44d89` ([0026](../issues/0026-texts-speak-of-the-console.md),
   [0027](../issues/0027-screampark-blend-missing-on-amd.md), the stick picture). Both packages, downloaded from the draft first, built the game,
   played the story and showed ScreamPark's player page, on Fedora and under Wine.
+- 2026-12-25: [v1.1.0](https://github.com/SomeoneIsWorking/hotel-luigi-recomp/releases/tag/v1.1.0) from fork `72daf5d`: the game is read from the player's packages ([0028](0028-read-the-packages-in-place.md)).
 - Game files may be copied to the Mac for testing (the user, 2026-12-23).
 - Left: the listing's acceptance and one install through RecompLauncher; a Mac package (needs bundled libraries); the user's word on the
   name; Discord status, off until the user makes a Discord application for it.
