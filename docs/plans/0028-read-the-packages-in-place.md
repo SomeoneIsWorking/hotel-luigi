@@ -1,7 +1,7 @@
 ---
 id: 0028
 title: The game data is read from the player's packages, not from a copy
-status: open
+status: done
 created: 2026-12-24
 ---
 
